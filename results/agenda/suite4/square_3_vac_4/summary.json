@@ -1,0 +1,16 @@
+{
+  "geometry": "square:3:vac=4",
+  "N": 8,
+  "seed": 301,
+  "starts": 200,
+  "randomStarts": 193,
+  "catalogSize": 4,
+  "saddles": 0,
+  "unconverged": 0,
+  "warmNewStates": 0,
+  "relinkedCount": 0,
+  "groundEnergy": -15.332960271195825,
+  "groundLambdaMin": 2.7994827891155536,
+  "groundBasinShare": 0.27979274611398963,
+  "edgeCount": 12
+}

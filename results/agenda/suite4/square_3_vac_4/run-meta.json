@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-01T23:56:25.326Z",
+  "nodeVersion": "v22.23.4",
+  "git": {
+    "commit": "5fe1294e6918f63fd8ecf204d5a84d6595079fdd",
+    "dirty": true
+  },
+  "subcmd": "landscape",
+  "opts": {
+    "preset": "square:3:vac=4",
+    "integrator": "verlet",
+    "starts": 200,
+    "basins": true,
+    "randomDirs": 12,
+    "seed": 301,
+    "out": "/home/andrew/code/Math/experiments/magnet-lattice/results/agenda/suite4/square_3_vac_4",
+    "format": "jsonl",
+    "headless": true,
+    "playwright": false,
+    "timeout": 60000,
+    "quiet": true
+  },
+  "wallTimeMs": 932,
+  "exitCode": 0
+}

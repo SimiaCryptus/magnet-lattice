@@ -3,6 +3,7 @@ import './physics.test.js';
 import './integrator.test.js';
 import './analysis.test.js';
 import './lattice.test.js';
+import './cli.test.js';
 import {summary} from './harness.js';
 
 summary();

@@ -1,0 +1,543 @@
+{
+  "version": 1,
+  "grid": {
+    "pitch": 48,
+    "snap": true,
+    "extent": 8
+  },
+  "params": {
+    "k": 1,
+    "I": 1,
+    "gamma": 0,
+    "m": 1
+  },
+  "magnets": [
+    {
+      "id": 0,
+      "cell": [
+        -1,
+        -1
+      ],
+      "theta": 0
+    },
+    {
+      "id": 1,
+      "cell": [
+        0,
+        -1
+      ],
+      "theta": 0
+    },
+    {
+      "id": 2,
+      "cell": [
+        1,
+        -1
+      ],
+      "theta": 0
+    },
+    {
+      "id": 3,
+      "cell": [
+        -1,
+        0
+      ],
+      "theta": 0
+    },
+    {
+      "id": 4,
+      "cell": [
+        0,
+        0
+      ],
+      "theta": 0
+    },
+    {
+      "id": 5,
+      "cell": [
+        1,
+        0
+      ],
+      "theta": 0
+    }
+  ],
+  "catalog": {
+    "randomStarts": 193,
+    "entries": [
+      {
+        "id": 1,
+        "theta": [
+          2.585510914894781,
+          3.1415926535480545,
+          -2.585510914750519,
+          0.5560817387315433,
+          4.8658153633253886e-11,
+          -0.5560817388764667
+        ],
+        "energy": -11.33321462783076,
+        "lambdaMin": 1.3931330331476899,
+        "hits": 204,
+        "randomHits": 193,
+        "orbit": 2,
+        "stabilizer": 4,
+        "saddle": false,
+        "soft": false,
+        "netMoment": 2.6670180378304834e-11,
+        "circulation": -0.8790186032932061,
+        "staggered": 0.23288661874411995,
+        "tags": [
+          "zero net moment"
+        ],
+        "basin": {
+          "singles": [
+            {
+              "i": 0,
+              "sign": 1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "i": 0,
+              "sign": -1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "i": 1,
+              "sign": 1,
+              "radius": 3.141592653589793,
+              "escaped": true,
+              "target": -1,
+              "barrier": 9.313837640501566,
+              "monotone": true
+            },
+            {
+              "i": 1,
+              "sign": -1,
+              "radius": 3.141592653589793,
+              "escaped": true,
+              "target": -1,
+              "barrier": 9.313837640501566,
+              "monotone": true
+            },
+            {
+              "i": 2,
+              "sign": 1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "i": 2,
+              "sign": -1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "i": 3,
+              "sign": 1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "i": 3,
+              "sign": -1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "i": 4,
+              "sign": 1,
+              "radius": 3.141592653589793,
+              "escaped": true,
+              "target": -1,
+              "barrier": 9.313837640265731,
+              "monotone": true
+            },
+            {
+              "i": 4,
+              "sign": -1,
+              "radius": 3.141592653589793,
+              "escaped": true,
+              "target": -1,
+              "barrier": 9.313837640265731,
+              "monotone": true
+            },
+            {
+              "i": 5,
+              "sign": 1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "i": 5,
+              "sign": -1,
+              "radius": 3.141592653589793,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            }
+          ],
+          "modes": [
+            {
+              "k": 0,
+              "lambda": 1.3931330331476899,
+              "sign": 1,
+              "radius": 3.956616126446609,
+              "escaped": true,
+              "target": 1,
+              "barrier": 5.231875707858416,
+              "monotone": true
+            },
+            {
+              "k": 0,
+              "lambda": 1.3931330331476899,
+              "sign": -1,
+              "radius": 3.956616126446609,
+              "escaped": true,
+              "target": 1,
+              "barrier": 5.231875722562946,
+              "monotone": true
+            },
+            {
+              "k": 1,
+              "lambda": 1.5622791166430154,
+              "sign": 1,
+              "radius": 7.695298980971184,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "k": 1,
+              "lambda": 1.5622791166430154,
+              "sign": -1,
+              "radius": 7.695298980971184,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "k": 2,
+              "lambda": 2.935079824452386,
+              "sign": 1,
+              "radius": 4.61717938858271,
+              "escaped": true,
+              "target": 1,
+              "barrier": 11.632250355106716,
+              "monotone": false
+            },
+            {
+              "k": 2,
+              "lambda": 2.935079824452386,
+              "sign": -1,
+              "radius": 4.61717938858271,
+              "escaped": true,
+              "target": 1,
+              "barrier": 11.632250355998485,
+              "monotone": false
+            },
+            {
+              "k": 3,
+              "lambda": 4.062702354931837,
+              "sign": 1,
+              "radius": 3.8514069606911443,
+              "escaped": true,
+              "target": 1,
+              "barrier": 12.1889995180026,
+              "monotone": true
+            },
+            {
+              "k": 3,
+              "lambda": 4.062702354931837,
+              "sign": -1,
+              "radius": 3.8514069606911443,
+              "escaped": true,
+              "target": 1,
+              "barrier": 12.188999518002829,
+              "monotone": true
+            },
+            {
+              "k": 4,
+              "lambda": 4.7943570226943795,
+              "sign": 1,
+              "radius": 7.695298980971184,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "k": 4,
+              "lambda": 4.7943570226943795,
+              "sign": -1,
+              "radius": 7.695298980971184,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "k": 5,
+              "lambda": 7.918877903792217,
+              "sign": 1,
+              "radius": 3.5733541654802714,
+              "escaped": true,
+              "target": 1,
+              "barrier": 20.37306808118938,
+              "monotone": true
+            },
+            {
+              "k": 5,
+              "lambda": 7.918877903792217,
+              "sign": -1,
+              "radius": 3.5733541654802714,
+              "escaped": true,
+              "target": 1,
+              "barrier": 20.373068081196962,
+              "monotone": true
+            }
+          ],
+          "randoms": [
+            {
+              "r": 0,
+              "dir": [
+                -0.3535930481825472,
+                -0.4352268043456251,
+                0.3767368137921099,
+                -0.473905656747891,
+                -0.4224821215671722,
+                0.3748883082309855
+              ],
+              "sign": 1,
+              "radius": 3.7762575565800978,
+              "escaped": true,
+              "target": 1,
+              "barrier": 16.372954205055787,
+              "monotone": true
+            },
+            {
+              "r": 1,
+              "dir": [
+                0.0057361597649208005,
+                -0.3173447781516864,
+                -0.5997561989417852,
+                -0.17274435952438555,
+                -0.571694961124166,
+                -0.4276402083056014
+              ],
+              "sign": 1,
+              "radius": 4.3436355576185,
+              "escaped": true,
+              "target": 1,
+              "barrier": 16.59284392472479,
+              "monotone": true
+            },
+            {
+              "r": 2,
+              "dir": [
+                -0.747593576104018,
+                0.44749412014124823,
+                -0.13983906216338196,
+                0.40372339969364346,
+                -0.19766230789524408,
+                0.13869002371336683
+              ],
+              "sign": 1,
+              "radius": 4.640475703857135,
+              "escaped": true,
+              "target": 1,
+              "barrier": 11.959010336464708,
+              "monotone": true
+            },
+            {
+              "r": 3,
+              "dir": [
+                0.3878137480981977,
+                0.009980961355261171,
+                -0.2657670440077002,
+                0.32793245346265315,
+                0.7283782547115861,
+                -0.37522550492354606
+              ],
+              "sign": 1,
+              "radius": 4.15200457713533,
+              "escaped": true,
+              "target": 1,
+              "barrier": 8.480019938992378,
+              "monotone": true
+            },
+            {
+              "r": 4,
+              "dir": [
+                -0.480224249761359,
+                0.4907363496209529,
+                0.13955475258118877,
+                0.18834469405930548,
+                -0.34916178405491366,
+                0.5930424107170932
+              ],
+              "sign": 1,
+              "radius": 4.031765530557656,
+              "escaped": true,
+              "target": 1,
+              "barrier": 9.113939467015598,
+              "monotone": true
+            },
+            {
+              "r": 5,
+              "dir": [
+                0.43393266427542115,
+                -0.5641385328411352,
+                -0.3976141013522087,
+                -0.12088581461603316,
+                -0.4100594740407778,
+                -0.3906290217310797
+              ],
+              "sign": 1,
+              "radius": 3.7649851459634407,
+              "escaped": true,
+              "target": 1,
+              "barrier": 17.369445970976116,
+              "monotone": true
+            },
+            {
+              "r": 6,
+              "dir": [
+                -0.018212053826445845,
+                -0.19227773544588617,
+                0.05996822811775299,
+                0.36348124785026753,
+                0.6660760036567901,
+                0.6191328976701639
+              ],
+              "sign": 1,
+              "radius": 7.695298980971184,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "r": 7,
+              "dir": [
+                0.2080875644566681,
+                -0.3255824756031331,
+                -0.7731238713842623,
+                0.07473402993396185,
+                0.15197122234891988,
+                -0.473597581224865
+              ],
+              "sign": 1,
+              "radius": 7.695298980971184,
+              "escaped": false,
+              "target": null,
+              "barrier": null,
+              "monotone": true
+            },
+            {
+              "r": 8,
+              "dir": [
+                -0.7875891817497337,
+                0.2307437336528616,
+                -0.1271025029573053,
+                -0.47729794662147135,
+                0.2534682145307475,
+                0.1350781191986047
+              ],
+              "sign": 1,
+              "radius": 7.353369192265921,
+              "escaped": true,
+              "target": 1,
+              "barrier": 14.094436597347713,
+              "monotone": false
+            },
+            {
+              "r": 9,
+              "dir": [
+                -0.8562326684909414,
+                -0.21309200507375275,
+                0.19459309582902365,
+                0.031149123619613802,
+                0.34857039540441614,
+                0.24722328649127068
+              ],
+              "sign": 1,
+              "radius": 7.4059737751436545,
+              "escaped": true,
+              "target": 1,
+              "barrier": 13.959764694660377,
+              "monotone": true
+            },
+            {
+              "r": 10,
+              "dir": [
+                -0.48994806384076584,
+                -0.3351183617333979,
+                -0.3684555862550451,
+                0.2587639024556605,
+                0.2778206274503254,
+                -0.606418997949672
+              ],
+              "sign": 1,
+              "radius": 4.088127583640941,
+              "escaped": true,
+              "target": 1,
+              "barrier": 11.839276828842348,
+              "monotone": true
+            },
+            {
+              "r": 11,
+              "dir": [
+                -0.18859103874426802,
+                -0.3368007649449149,
+                -0.313213318351049,
+                -0.5531573112984807,
+                -0.28142572691071804,
+                -0.6063931325758994
+              ],
+              "sign": 1,
+              "radius": 4.880953797012484,
+              "escaped": true,
+              "target": 1,
+              "barrier": 20.34363933031036,
+              "monotone": true
+            }
+          ],
+          "minSingleRadius": 3.141592653589793,
+          "minModeRadius": 3.5733541654802714,
+          "meanRandomRadius": 5.319012198476461,
+          "volumeFraction": 1,
+          "nonMonotone": 3,
+          "targets": {
+            "1": 18,
+            "-1": 4
+          }
+        }
+      }
+    ]
+  }
+}

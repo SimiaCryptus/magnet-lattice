@@ -1,0 +1,36 @@
+{
+  "job": "landscape",
+  "geometries": [
+    "square:2",
+    "rect:3x2",
+    "square:3",
+    "rect:4x3",
+    "square:4"
+  ],
+  "params": {
+    "k": [
+      1
+    ],
+    "m": [
+      1
+    ],
+    "I": [
+      1
+    ]
+  },
+  "landscape": {
+    "starts": 400,
+    "basins": true,
+    "randomDirs": 32,
+    "bisectTol": 0.004,
+    "spotChecks": 8,
+    "barrierSamples": 32
+  },
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "concurrency": 8,
+  "format": "jsonl"
+}

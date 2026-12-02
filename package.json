@@ -5,6 +5,9 @@
     "type": "module",
     "scripts": {
         "test": "node test/run.js",
+        "cli": "node tools/cli.mjs",
+        "cli:verify": "node tools/cli.mjs verify",
+        "agenda": "node tools/run-agenda.mjs",
         "serve": "python3 -m http.server 8000",
         "start": "python3 -m http.server 8000",
         "lint": "eslint 'src/**/*.js' 'test/**/*.js'",

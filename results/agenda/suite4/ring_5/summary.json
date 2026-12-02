@@ -1,0 +1,16 @@
+{
+  "geometry": "ring:5",
+  "N": 5,
+  "seed": 301,
+  "starts": 200,
+  "randomStarts": 193,
+  "catalogSize": 1,
+  "saddles": 0,
+  "unconverged": 0,
+  "warmNewStates": 0,
+  "relinkedCount": 0,
+  "groundEnergy": -5.887598028087372,
+  "groundLambdaMin": 1.1859044064181625,
+  "groundBasinShare": 1,
+  "edgeCount": 1
+}

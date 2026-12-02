@@ -1,0 +1,40 @@
+{
+  "job": "simulate",
+  "geometries": [
+    "rect:2x1"
+  ],
+  "params": {
+    "k": [
+      1
+    ],
+    "m": [
+      1
+    ],
+    "I": [
+      1
+    ],
+    "gamma": [
+      0
+    ]
+  },
+  "simulate": {
+    "h": [
+      0.04,
+      0.02,
+      0.01,
+      0.005
+    ],
+    "integrator": [
+      "verlet",
+      "variational"
+    ],
+    "steps": 8000,
+    "sampleEvery": 2000,
+    "init": "random"
+  },
+  "seeds": [
+    7
+  ],
+  "concurrency": 8,
+  "format": "jsonl"
+}

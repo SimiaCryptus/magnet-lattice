@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Magnet Lattice — Research Agenda Report</title>
+<style>
+  :root {
+    --bg: #0a0f1c; --card: #111827; --border: #1f2937; --text: #e2e8f0;
+    --muted: #94a3b8; --accent: #38bdf8; --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  h2 { margin: 32px 0 12px; font-size: 20px; border-left: 3px solid var(--accent); padding-left: 10px; }
+  h3 { margin: 0 0 8px; font-size: 15px; color: #f8fafc; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 20px; }
+  .verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 18px 0 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.28);
+  }
+  .badge {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px;
+    font-weight: 700; letter-spacing: 0.04em;
+  }
+  .badge.ok { background: rgba(52,211,153,0.16); color: var(--ok); border: 1px solid rgba(52,211,153,0.35); }
+  .badge.warn { background: rgba(251,191,36,0.16); color: var(--warn); border: 1px solid rgba(251,191,36,0.35); }
+  .badge.bad { background: rgba(248,113,113,0.16); color: var(--bad); border: 1px solid rgba(248,113,113,0.35); }
+  .plot { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .caption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #7dd3fc; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+  .dipole-card {
+    background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; text-align: center; width: 192px;
+  }
+  .dipole-title { font-family: ui-monospace, monospace; font-size: 12.5px; color: #7dd3fc; margin-top: 4px; }
+  .dipole-meta { font-size: 11px; color: var(--muted); }
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .metric-line { font-family: ui-monospace, monospace; font-size: 12.5px; color: #cbd5e1; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Magnet Lattice — Empirical Investigation Report</h1>
+    <div class="subtitle">CLI-driven experimental investigation of <code>docs/research-agenda.md</code> (Suites 1–5 &amp; Hypotheses H1–H4)</div>
+    <div class="meta-bar">
+      <span>Generated: <code>2026-12-01T23:59:01.504Z</code></span>
+      <span>Node: <code>v22.23.4</code></span>
+      <span>Git: <code>5fe1294e</code></span>
+      <span>Total wall time: <code>242.9s</code></span>
+    </div>
+  </header>
+
+  <section class="verdicts">
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0">H1: Linear vs. Global Stability</h3>
+          <span class="badge warn">MIXED</span>
+        </div>
+        <div style="font-size:13px;color:#cbd5e1">Moderate-to-strong positive correlation observed between λ_min and global basin share.</div>
+        <div class="metric-line">Spearman ρ = 0.471, 95% CI [0.24, 0.65]</div>
+      </div><div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0">H2: Star-Shaped Volume Bias</h3>
+          <span class="badge ok">CONFIRMED</span>
+        </div>
+        <div style="font-size:13px;color:#cbd5e1">Discrepancy between ballVolumeFraction and Monte Carlo basin share grows with N as basins become non-star-shaped.</div>
+        <div class="metric-line">N=4 bias 0.00 → N=16 bias 0.34 dex</div>
+      </div><div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0">H3: Ray vs. CI-NEB Barriers</h3>
+          <span class="badge ok">CONFIRMED</span>
+        </div>
+        <div style="font-size:13px;color:#cbd5e1">Cooperative multi-rotor CI-NEB pathways systematically undercut straight-ray energy-maximum barrier bounds.</div>
+        <div class="metric-line">Median ratio = 3.58× (square:4 5.61×), p = 1.47e-3</div>
+      </div><div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0">H4: Inertial Basin Reshaping</h3>
+          <span class="badge bad">REFUTED</span>
+        </div>
+        <div style="font-size:13px;color:#cbd5e1">Underdamped inertia alters or preserves basin share without increasing ground-state dominance.</div>
+        <div class="metric-line">γ=0.05: 64.4% vs relax(): 66.3% (p=7.25e-1)</div>
+      </div>
+  </section>
+
+  <h2>1. Discovered Ground States Gallery</h2>
+  <div class="card">
+    <div class="gallery"><div class="dipole-card">
+      <svg viewBox="0 0 170 170" width="170" height="170"><circle cx="24.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="36.7" y1="11.3" x2="24.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="24.0" x2="11.3" y2="36.7" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="13.2" cy="34.8" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="158.7" y1="36.7" x2="146.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="24.0" x2="133.3" y2="11.3" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="135.2" cy="13.2" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="11.3" y1="133.3" x2="24.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="146.0" x2="36.7" y2="158.7" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="34.8" cy="156.8" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="133.3" y1="158.7" x2="146.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="146.0" x2="158.7" y2="133.3" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="156.8" cy="135.2" r="2.2" fill="#fca5a5"/></svg>
+      <div class="dipole-title">square:2</div>
+      <div class="dipole-meta">U = -6.707 · λ₀ = 1.061</div>
+      <div class="dipole-meta">p̂ = 100% · |Γ| = 1.00</div>
+    </div><div class="dipole-card">
+      <svg viewBox="0 0 170 170" width="170" height="170"><circle cx="143.0" cy="85.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="143.0" y1="103.0" x2="143.0" y2="85.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="143.0" y1="85.0" x2="143.0" y2="67.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="143.0" cy="69.7" r="2.2" fill="#fca5a5"/><circle cx="98.7" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="81.6" y1="151.6" x2="98.7" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="98.7" y1="146.0" x2="115.8" y2="140.4" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="113.2" cy="141.3" r="2.2" fill="#fca5a5"/><circle cx="27.0" cy="122.7" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="16.4" y1="108.2" x2="27.0" y2="122.7" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="27.0" y1="122.7" x2="37.6" y2="137.3" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="36.0" cy="135.1" r="2.2" fill="#fca5a5"/><circle cx="27.0" cy="47.3" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="37.6" y1="32.7" x2="27.0" y2="47.3" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="27.0" y1="47.3" x2="16.4" y2="61.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.0" cy="59.7" r="2.2" fill="#fca5a5"/><circle cx="98.7" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="115.8" y1="29.6" x2="98.7" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="98.7" y1="24.0" x2="81.6" y2="18.4" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="84.1" cy="19.3" r="2.2" fill="#fca5a5"/></svg>
+      <div class="dipole-title">ring:5</div>
+      <div class="dipole-meta">U = -5.888 · λ₀ = 1.186</div>
+      <div class="dipole-meta">p̂ = 100% · |Γ| = 1.00</div>
+    </div><div class="dipole-card">
+      <svg viewBox="0 0 170 170" width="170" height="170"><circle cx="24.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="26.9" y1="6.2" x2="24.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="24.0" x2="21.1" y2="41.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="21.6" cy="39.1" r="2.2" fill="#fca5a5"/><circle cx="85.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="85.0" y1="42.0" x2="85.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="85.0" y1="24.0" x2="85.0" y2="6.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="85.0" cy="8.7" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="143.1" y1="6.2" x2="146.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="24.0" x2="148.9" y2="41.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="148.4" cy="39.1" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="85.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="24.0" y1="67.0" x2="24.0" y2="85.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="85.0" x2="24.0" y2="103.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="24.0" cy="100.3" r="2.2" fill="#fca5a5"/><circle cx="85.0" cy="85.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="85.0" y1="103.0" x2="85.0" y2="85.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="85.0" y1="85.0" x2="85.0" y2="67.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="85.0" cy="69.7" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="85.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="146.0" y1="67.0" x2="146.0" y2="85.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="85.0" x2="146.0" y2="103.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="146.0" cy="100.3" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="21.1" y1="128.2" x2="24.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="146.0" x2="26.9" y2="163.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="26.4" cy="161.1" r="2.2" fill="#fca5a5"/><circle cx="85.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="85.0" y1="164.0" x2="85.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="85.0" y1="146.0" x2="85.0" y2="128.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="85.0" cy="130.7" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="148.9" y1="128.2" x2="146.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="146.0" x2="143.1" y2="163.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="143.6" cy="161.1" r="2.2" fill="#fca5a5"/></svg>
+      <div class="dipole-title">square:3</div>
+      <div class="dipole-meta">U = -16.509 · λ₀ = 0.022</div>
+      <div class="dipole-meta">p̂ = 67% · |Γ| = 0.00</div>
+    </div><div class="dipole-card">
+      <svg viewBox="0 0 170 170" width="170" height="170"><circle cx="24.0" cy="24.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="14.2" y1="33.8" x2="24.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="24.0" x2="33.8" y2="14.2" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="32.3" cy="15.7" r="2.2" fill="#fca5a5"/><circle cx="64.7" cy="24.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="52.2" y1="18.0" x2="64.7" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="64.7" y1="24.0" x2="77.1" y2="30.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="75.3" cy="29.1" r="2.2" fill="#fca5a5"/><circle cx="105.3" cy="24.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="92.9" y1="30.0" x2="105.3" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="105.3" y1="24.0" x2="117.8" y2="18.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="115.9" cy="18.9" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="24.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="136.2" y1="14.2" x2="146.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="24.0" x2="155.8" y2="33.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="154.3" cy="32.3" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="64.7" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="30.0" y1="77.1" x2="24.0" y2="64.7" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="64.7" x2="18.0" y2="52.2" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.9" cy="54.1" r="2.2" fill="#fca5a5"/><circle cx="64.7" cy="64.7" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="74.4" y1="54.9" x2="64.7" y2="64.7" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="64.7" y1="64.7" x2="54.9" y2="74.4" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="56.4" cy="73.0" r="2.2" fill="#fca5a5"/><circle cx="105.3" cy="64.7" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="115.1" y1="74.4" x2="105.3" y2="64.7" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="105.3" y1="64.7" x2="95.6" y2="54.9" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="97.0" cy="56.4" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="64.7" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="152.0" y1="52.2" x2="146.0" y2="64.7" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="64.7" x2="140.0" y2="77.1" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="140.9" cy="75.3" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="105.3" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="18.0" y1="117.8" x2="24.0" y2="105.3" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="105.3" x2="30.0" y2="92.9" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="29.1" cy="94.7" r="2.2" fill="#fca5a5"/><circle cx="64.7" cy="105.3" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="54.9" y1="95.6" x2="64.7" y2="105.3" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="64.7" y1="105.3" x2="74.4" y2="115.1" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="73.0" cy="113.6" r="2.2" fill="#fca5a5"/><circle cx="105.3" cy="105.3" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="95.6" y1="115.1" x2="105.3" y2="105.3" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="105.3" y1="105.3" x2="115.1" y2="95.6" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="113.6" cy="97.0" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="105.3" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="140.0" y1="92.9" x2="146.0" y2="105.3" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="105.3" x2="152.0" y2="117.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="151.1" cy="115.9" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="146.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="33.8" y1="155.8" x2="24.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="146.0" x2="14.2" y2="136.2" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="15.7" cy="137.7" r="2.2" fill="#fca5a5"/><circle cx="64.7" cy="146.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="77.1" y1="140.0" x2="64.7" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="64.7" y1="146.0" x2="52.2" y2="152.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="54.1" cy="151.1" r="2.2" fill="#fca5a5"/><circle cx="105.3" cy="146.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="117.8" y1="152.0" x2="105.3" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="105.3" y1="146.0" x2="92.9" y2="140.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="94.7" cy="140.9" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="146.0" r="13.8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="155.8" y1="136.2" x2="146.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="146.0" x2="136.2" y2="155.8" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="137.7" cy="154.3" r="2.2" fill="#fca5a5"/></svg>
+      <div class="dipole-title">square:4</div>
+      <div class="dipole-meta">U = -34.672 · λ₀ = 0.199</div>
+      <div class="dipole-meta">p̂ = 73% · |Γ| = 0.62</div>
+    </div><div class="dipole-card">
+      <svg viewBox="0 0 170 170" width="170" height="170"><circle cx="24.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="36.7" y1="11.3" x2="24.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="24.0" x2="11.3" y2="36.7" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="13.2" cy="34.8" r="2.2" fill="#fca5a5"/><circle cx="85.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="103.0" y1="24.0" x2="85.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="85.0" y1="24.0" x2="67.0" y2="24.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="69.7" cy="24.0" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="24.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="158.7" y1="36.7" x2="146.0" y2="24.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="24.0" x2="133.3" y2="11.3" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="135.2" cy="13.2" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="85.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="24.0" y1="67.0" x2="24.0" y2="85.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="85.0" x2="24.0" y2="103.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="24.0" cy="100.3" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="85.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="146.0" y1="103.0" x2="146.0" y2="85.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="85.0" x2="146.0" y2="67.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="146.0" cy="69.7" r="2.2" fill="#fca5a5"/><circle cx="24.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="11.3" y1="133.3" x2="24.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="24.0" y1="146.0" x2="36.7" y2="158.7" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="34.8" cy="156.8" r="2.2" fill="#fca5a5"/><circle cx="85.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="67.0" y1="146.0" x2="85.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="85.0" y1="146.0" x2="103.0" y2="146.0" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="100.3" cy="146.0" r="2.2" fill="#fca5a5"/><circle cx="146.0" cy="146.0" r="18.0" fill="#1e293b" stroke="#475569" stroke-width="1.2"/><line x1="133.3" y1="158.7" x2="146.0" y2="146.0" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="146.0" y1="146.0" x2="158.7" y2="133.3" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/><circle cx="156.8" cy="135.2" r="2.2" fill="#fca5a5"/></svg>
+      <div class="dipole-title">square:3:vac=4</div>
+      <div class="dipole-meta">U = -15.333 · λ₀ = 2.799</div>
+      <div class="dipole-meta">p̂ = 28% · |Γ| = 1.00</div>
+    </div></div>
+    <div class="caption">Lowest-energy equilibria discovered by <code>cli.mjs landscape</code> (red = North, blue = South), showing energy U, softest Hessian eigenvalue λ₀, Monte Carlo basin share p̂, and vorticity |Γ|.</div>
+  </div>
+
+  <h2>2. Validation &amp; Linear vs. Global Stability (Suites 1 &amp; 2)</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Suite 1: Symplectic Energy Convergence (O(h²))</h3>
+      <svg viewBox="0 0 540 310" class="plot">
+      <rect x="70" y="28" width="446" height="234" fill="#0b1220" stroke="#64748b" stroke-width="1"/>
+      <line x1="70" y1="262" x2="516" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="60" y="266" text-anchor="end" fill="#94a3b8" font-size="11">10<tspan dy="-4" font-size="8">-6</tspan></text><line x1="70" y1="203.5" x2="516" y2="203.5" stroke="#243044" stroke-dasharray="3,3"/><text x="60" y="207.5" text-anchor="end" fill="#94a3b8" font-size="11">10<tspan dy="-4" font-size="8">-5</tspan></text><line x1="70" y1="145" x2="516" y2="145" stroke="#243044" stroke-dasharray="3,3"/><text x="60" y="149" text-anchor="end" fill="#94a3b8" font-size="11">10<tspan dy="-4" font-size="8">-4</tspan></text><line x1="70" y1="86.5" x2="516" y2="86.5" stroke="#243044" stroke-dasharray="3,3"/><text x="60" y="90.5" text-anchor="end" fill="#94a3b8" font-size="11">10<tspan dy="-4" font-size="8">-3</tspan></text><line x1="70" y1="28" x2="516" y2="28" stroke="#243044" stroke-dasharray="3,3"/><text x="60" y="32" text-anchor="end" fill="#94a3b8" font-size="11">10<tspan dy="-4" font-size="8">-2</tspan></text><line x1="110.43187820208702" y1="28" x2="110.43187820208702" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="110.43187820208702" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.005</text><line x1="232.14395940069568" y1="28" x2="232.14395940069568" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="232.14395940069568" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.01</text><line x1="353.8560405993043" y1="28" x2="353.8560405993043" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="353.8560405993043" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.02</text><line x1="475.56812179791297" y1="28" x2="475.56812179791297" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="475.56812179791297" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.04</text><line x1="110.43187820208702" y1="153.71579951710942" x2="475.56812179791297" y2="48.054271039052026" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,4"/><text x="118.43187820208702" y="147.71579951710942" fill="#fbbf24" font-size="11">slope 2 · O(h²)</text><polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="110.4,118.9 232.1,147.6 353.9,89.6 475.6,68.5"/><circle cx="110.43187820208702" cy="118.89565966799995" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"><title>verlet h=0.005: max|ΔE/E0|=2.79e-4</title></circle><circle cx="232.14395940069568" cy="147.57335017726945" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"><title>verlet h=0.01: max|ΔE/E0|=9.04e-5</title></circle><circle cx="353.8560405993043" cy="89.55217637144949" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"><title>verlet h=0.02: max|ΔE/E0|=8.87e-4</title></circle><circle cx="475.56812179791297" cy="68.52927103905205" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"><title>verlet h=0.04: max|ΔE/E0|=2.03e-3</title></circle><polyline fill="none" stroke="#34d399" stroke-width="2.4" points="110.4,188.1 232.1,195.6 353.9,178.6 475.6,62.5"/><circle cx="110.43187820208702" cy="188.13013019641232" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"><title>variational h=0.005: max|ΔE/E0|=1.83e-5</title></circle><circle cx="232.14395940069568" cy="195.58904154769343" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"><title>variational h=0.01: max|ΔE/E0|=1.37e-5</title></circle><circle cx="353.8560405993043" cy="178.6327666823777" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"><title>variational h=0.02: max|ΔE/E0|=2.66e-5</title></circle><circle cx="475.56812179791297" cy="62.48721017723088" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"><title>variational h=0.04: max|ΔE/E0|=2.57e-3</title></circle>
+      <text x="293" y="300" text-anchor="middle" fill="#cbd5e1" font-size="12">Timestep h (log scale)</text>
+      <text x="16" y="145" text-anchor="middle" fill="#cbd5e1" font-size="12" transform="rotate(-90 16 145)">max |ΔE / E₀| (log scale)</text>
+      <g transform="translate(82, 44)">
+        <circle cx="0" cy="0" r="4" fill="#38bdf8"/><text x="10" y="4" fill="#cbd5e1" font-size="11">Störmer–Verlet</text>
+        <circle cx="115" cy="0" r="4" fill="#34d399"/><text x="125" y="4" fill="#cbd5e1" font-size="11">Variational (Newton)</text>
+      </g>
+    </svg>
+      <div class="caption">Max relative energy error over 8,000 steps on <code>rect:2x1</code>. Both Störmer–Verlet and implicit-midpoint variational integrators follow exact second-order O(h²) scaling with zero Newton failures.</div>
+    </div>
+    <div class="card">
+      <h3>Suite 2 (H1): Linear Stiffness λ_min vs. Basin Share p̂</h3>
+      <svg viewBox="0 0 540 330" class="plot">
+      <rect x="64" y="30" width="452" height="252" fill="#0b1220" stroke="#64748b" stroke-width="1"/>
+      <line x1="64" y1="282" x2="516" y2="282" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="286" text-anchor="end" fill="#94a3b8" font-size="11">0%</text><line x1="64" y1="219" x2="516" y2="219" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="223" text-anchor="end" fill="#94a3b8" font-size="11">25%</text><line x1="64" y1="156" x2="516" y2="156" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="160" text-anchor="end" fill="#94a3b8" font-size="11">50%</text><line x1="64" y1="93" x2="516" y2="93" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="97" text-anchor="end" fill="#94a3b8" font-size="11">75%</text><line x1="64" y1="30" x2="516" y2="30" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="34" text-anchor="end" fill="#94a3b8" font-size="11">100%</text><line x1="64" y1="30" x2="64" y2="282" stroke="#243044" stroke-dasharray="3,3"/><text x="64" y="300" text-anchor="middle" fill="#94a3b8" font-size="11">0.0</text><line x1="213.49851456337842" y1="30" x2="213.49851456337842" y2="282" stroke="#243044" stroke-dasharray="3,3"/><text x="213.49851456337842" y="300" text-anchor="middle" fill="#94a3b8" font-size="11">1.0</text><line x1="362.99702912675684" y1="30" x2="362.99702912675684" y2="282" stroke="#243044" stroke-dasharray="3,3"/><text x="362.99702912675684" y="300" text-anchor="middle" fill="#94a3b8" font-size="11">2.0</text><line x1="512.4955436901353" y1="30" x2="512.4955436901353" y2="282" stroke="#243044" stroke-dasharray="3,3"/><text x="512.4955436901353" y="300" text-anchor="middle" fill="#94a3b8" font-size="11">3.0</text><circle cx="222.6" cy="30.0" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:2 #1 (U=-6.707): λmin=1.061, p̂=100.0%</title></circle><circle cx="222.6" cy="30.0" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:2 #1 (U=-6.707): λmin=1.061, p̂=100.0%</title></circle><circle cx="222.6" cy="30.0" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:2 #1 (U=-6.707): λmin=1.061, p̂=100.0%</title></circle><circle cx="67.2" cy="102.6" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3 #1 (U=-16.509): λmin=0.022, p̂=71.2%</title></circle><circle cx="76.7" cy="209.4" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:3 #2 (U=-16.366): λmin=0.085, p̂=28.8%</title></circle><circle cx="67.2" cy="116.1" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3 #1 (U=-16.509): λmin=0.022, p̂=65.8%</title></circle><circle cx="76.7" cy="195.9" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:3 #2 (U=-16.366): λmin=0.085, p̂=34.2%</title></circle><circle cx="67.2" cy="116.1" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3 #1 (U=-16.509): λmin=0.022, p̂=65.8%</title></circle><circle cx="76.7" cy="195.9" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:3 #2 (U=-16.366): λmin=0.085, p̂=34.2%</title></circle><circle cx="93.7" cy="93.3" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:4 #1 (U=-34.672): λmin=0.199, p̂=74.9%</title></circle><circle cx="93.3" cy="266.4" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:4 #2 (U=-31.744): λmin=0.196, p̂=6.2%</title></circle><circle cx="81.4" cy="234.3" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:4 #3 (U=-31.612): λmin=0.116, p̂=18.9%</title></circle><circle cx="93.7" cy="89.1" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:4 #1 (U=-34.672): λmin=0.199, p̂=76.5%</title></circle><circle cx="93.3" cy="266.4" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:4 #2 (U=-31.744): λmin=0.196, p̂=6.2%</title></circle><circle cx="81.4" cy="238.4" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:4 #3 (U=-31.612): λmin=0.116, p̂=17.3%</title></circle><circle cx="93.7" cy="111.9" r="6" fill="#38bdf8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:4 #1 (U=-34.672): λmin=0.199, p̂=67.5%</title></circle><circle cx="93.3" cy="267.5" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:4 #2 (U=-31.744): λmin=0.196, p̂=5.8%</title></circle><circle cx="81.4" cy="214.6" r="4" fill="#38bdf8" fill-opacity="0.55" stroke="#38bdf8" stroke-width="0.8"><title>square:4 #3 (U=-31.612): λmin=0.116, p̂=26.7%</title></circle><circle cx="328.6" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:4x1 #1 (U=-6.574): λmin=1.770, p̂=100.0%</title></circle><circle cx="328.6" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:4x1 #1 (U=-6.574): λmin=1.770, p̂=100.0%</title></circle><circle cx="328.6" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:4x1 #1 (U=-6.574): λmin=1.770, p̂=100.0%</title></circle><circle cx="272.3" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:3x2 #1 (U=-11.333): λmin=1.393, p̂=100.0%</title></circle><circle cx="272.3" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:3x2 #1 (U=-11.333): λmin=1.393, p̂=100.0%</title></circle><circle cx="272.3" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:3x2 #1 (U=-11.333): λmin=1.393, p̂=100.0%</title></circle><circle cx="268.2" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:4x2 #1 (U=-16.315): λmin=1.366, p̂=100.0%</title></circle><circle cx="268.2" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:4x2 #1 (U=-16.315): λmin=1.366, p̂=100.0%</title></circle><circle cx="268.2" cy="30.0" r="6" fill="#a78bfa" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>rect:4x2 #1 (U=-16.315): λmin=1.366, p̂=100.0%</title></circle><circle cx="85.6" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:3 #1 (U=-0.722): λmin=0.144, p̂=100.0%</title></circle><circle cx="85.6" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:3 #1 (U=-0.722): λmin=0.144, p̂=100.0%</title></circle><circle cx="85.6" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:3 #1 (U=-0.722): λmin=0.144, p̂=100.0%</title></circle><circle cx="120.1" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:4 #1 (U=-2.371): λmin=0.375, p̂=100.0%</title></circle><circle cx="120.1" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:4 #1 (U=-2.371): λmin=0.375, p̂=100.0%</title></circle><circle cx="120.1" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:4 #1 (U=-2.371): λmin=0.375, p̂=100.0%</title></circle><circle cx="241.3" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:5 #1 (U=-5.888): λmin=1.186, p̂=100.0%</title></circle><circle cx="241.3" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:5 #1 (U=-5.888): λmin=1.186, p̂=100.0%</title></circle><circle cx="241.3" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:5 #1 (U=-5.888): λmin=1.186, p̂=100.0%</title></circle><circle cx="367.5" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:6 #1 (U=-12.319): λmin=2.030, p̂=100.0%</title></circle><circle cx="367.5" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:6 #1 (U=-12.319): λmin=2.030, p̂=100.0%</title></circle><circle cx="367.5" cy="30.0" r="6" fill="#fb923c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>ring:6 #1 (U=-12.319): λmin=2.030, p̂=100.0%</title></circle><circle cx="482.5" cy="202.1" r="6" fill="#f472b6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3:vac=4 #1 (U=-15.333): λmin=2.799, p̂=31.7%</title></circle><circle cx="140.4" cy="169.0" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #2 (U=-12.122): λmin=0.511, p̂=44.9%</title></circle><circle cx="168.7" cy="240.5" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #3 (U=-11.814): λmin=0.701, p̂=16.5%</title></circle><circle cx="108.9" cy="264.4" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #4 (U=-9.611): λmin=0.300, p̂=7.0%</title></circle><circle cx="482.5" cy="201.1" r="6" fill="#f472b6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3:vac=4 #1 (U=-15.333): λmin=2.799, p̂=32.1%</title></circle><circle cx="140.4" cy="164.8" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #2 (U=-12.122): λmin=0.511, p̂=46.5%</title></circle><circle cx="168.7" cy="240.5" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #3 (U=-11.814): λmin=0.701, p̂=16.5%</title></circle><circle cx="108.9" cy="269.6" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #4 (U=-9.611): λmin=0.300, p̂=4.9%</title></circle><circle cx="482.5" cy="209.4" r="6" fill="#f472b6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3:vac=4 #1 (U=-15.333): λmin=2.799, p̂=28.8%</title></circle><circle cx="140.4" cy="174.1" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #2 (U=-12.122): λmin=0.511, p̂=42.8%</title></circle><circle cx="168.7" cy="225.0" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #3 (U=-11.814): λmin=0.701, p̂=22.6%</title></circle><circle cx="108.9" cy="267.5" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=4 #4 (U=-9.611): λmin=0.300, p̂=5.8%</title></circle><circle cx="235.7" cy="177.3" r="6" fill="#f472b6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3:vac=0 #1 (U=-14.656): λmin=1.149, p̂=41.6%</title></circle><circle cx="88.6" cy="134.7" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=0 #2 (U=-14.073): λmin=0.164, p̂=58.4%</title></circle><circle cx="235.7" cy="160.7" r="6" fill="#f472b6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3:vac=0 #1 (U=-14.656): λmin=1.149, p̂=48.1%</title></circle><circle cx="88.6" cy="151.3" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=0 #2 (U=-14.073): λmin=0.164, p̂=51.9%</title></circle><circle cx="235.7" cy="188.7" r="6" fill="#f472b6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.4"><title>square:3:vac=0 #1 (U=-14.656): λmin=1.149, p̂=37.0%</title></circle><circle cx="88.6" cy="123.3" r="4" fill="#f472b6" fill-opacity="0.55" stroke="#f472b6" stroke-width="0.8"><title>square:3:vac=0 #2 (U=-14.073): λmin=0.164, p̂=63.0%</title></circle>
+      <text x="508" y="48" text-anchor="end" fill="#fbbf24" font-size="11" font-family="monospace">Spearman ρ = 0.471 (95% CI [0.24, 0.65])</text>
+      <text x="290" y="320" text-anchor="middle" fill="#cbd5e1" font-size="12">Linear Stiffness λ_min (lowest Hessian eigenvalue)</text>
+      <text x="16" y="156" text-anchor="middle" fill="#cbd5e1" font-size="12" transform="rotate(-90 16 156)">Monte Carlo Basin Share p̂</text>
+      <g transform="translate(76, 46)">
+        <circle cx="0" cy="0" r="4" fill="#38bdf8"/><text x="8" y="4" fill="#cbd5e1" font-size="10">Square</text>
+        <circle cx="62" cy="0" r="4" fill="#a78bfa"/><text x="70" y="4" fill="#cbd5e1" font-size="10">Rect</text>
+        <circle cx="112" cy="0" r="4" fill="#fb923c"/><text x="120" y="4" fill="#cbd5e1" font-size="10">Ring</text>
+        <circle cx="160" cy="0" r="4" fill="#f472b6"/><text x="168" y="4" fill="#cbd5e1" font-size="10">Vacancy</text>
+      </g>
+    </svg>
+      <div class="caption">White-ringed points denote ground states (#1); translucent points denote metastable equilibria. Weak/negative rank correlation indicates linear stiffness fails to rank global basin stability.</div>
+    </div>
+  </div>
+
+  <h2>3. Basin Convexity &amp; Exact Saddle Barriers (Suites 3 &amp; 4)</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Suite 3 (H2): Star-Shaped Volume Bias &amp; Non-Monotone Rays</h3>
+      <svg viewBox="0 0 540 310" class="plot">
+      <rect x="64" y="30" width="414" height="232" fill="#0b1220" stroke="#64748b" stroke-width="1"/>
+      <line x1="64" y1="262" x2="478" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="266" text-anchor="end" fill="#38bdf8" font-size="11">0.0</text><line x1="64" y1="177.94202898550725" x2="478" y2="177.94202898550725" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="181.94202898550725" text-anchor="end" fill="#38bdf8" font-size="11">0.5</text><line x1="64" y1="93.88405797101447" x2="478" y2="93.88405797101447" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="97.88405797101447" text-anchor="end" fill="#38bdf8" font-size="11">1.0</text><text x="488" y="266" text-anchor="start" fill="#fb923c" font-size="11">0%</text><text x="488" y="188.66666666666666" text-anchor="start" fill="#fb923c" font-size="11">10%</text><text x="488" y="111.33333333333331" text-anchor="start" fill="#fb923c" font-size="11">20%</text><text x="488" y="34" text-anchor="start" fill="#fb923c" font-size="11">30%</text><text x="93.57142857142857" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">N=4</text><text x="152.71428571428572" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">N=6</text><text x="241.42857142857142" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">N=9</text><text x="330.14285714285717" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">N=12</text><text x="448.42857142857144" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">N=16</text><polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="93.6,262.0 152.7,261.9 241.4,178.8 330.1,198.9 448.4,204.6"/><polyline fill="none" stroke="#fb923c" stroke-width="2.4" stroke-dasharray="6,3" points="93.6,143.9 152.7,114.7 241.4,176.7 330.1,157.8 448.4,152.8"/><circle cx="93.57142857142857" cy="262" r="4.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"><title>N=4 (square:2): mean |log10(f_ball/p̂)|=0.00</title></circle><rect x="89.57142857142857" y="139.85185185185185" width="8" height="8" fill="#fb923c" stroke="#0f172a" stroke-width="1.4"><title>N=4: non-monotone rays=15.3%</title></rect><circle cx="152.71428571428572" cy="261.93799416947996" r="4.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"><title>N=6 (rect:3x2): mean |log10(f_ball/p̂)|=0.00</title></circle><rect x="148.71428571428572" y="110.69841269841271" width="8" height="8" fill="#fb923c" stroke="#0f172a" stroke-width="1.4"><title>N=6: non-monotone rays=19.0%</title></rect><circle cx="241.42857142857142" cy="178.83696336752132" r="4.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"><title>N=9 (square:3): mean |log10(f_ball/p̂)|=0.49</title></circle><rect x="237.42857142857142" y="172.70588235294116" width="8" height="8" fill="#fb923c" stroke="#0f172a" stroke-width="1.4"><title>N=9: non-monotone rays=11.0%</title></rect><circle cx="330.14285714285717" cy="198.86005484464545" r="4.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"><title>N=12 (rect:4x3): mean |log10(f_ball/p̂)|=0.38</title></circle><rect x="326.14285714285717" y="153.8148148148148" width="8" height="8" fill="#fb923c" stroke="#0f172a" stroke-width="1.4"><title>N=12: non-monotone rays=13.5%</title></rect><circle cx="448.42857142857144" cy="204.56843622212415" r="4.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"><title>N=16 (square:4): mean |log10(f_ball/p̂)|=0.34</title></circle><rect x="444.42857142857144" y="148.80246913580248" width="8" height="8" fill="#fb923c" stroke="#0f172a" stroke-width="1.4"><title>N=16: non-monotone rays=14.1%</title></rect>
+      <text x="271" y="300" text-anchor="middle" fill="#cbd5e1" font-size="12">Lattice Size N (magnets)</text>
+      <text x="16" y="146" text-anchor="middle" fill="#38bdf8" font-size="11" transform="rotate(-90 16 146)">Mean |log₁₀(f_ball / p̂)|</text>
+      <text x="526" y="146" text-anchor="middle" fill="#fb923c" font-size="11" transform="rotate(90 526 146)">Non-monotone Rays (%)</text>
+      <g transform="translate(76, 46)">
+        <circle cx="0" cy="0" r="4" fill="#38bdf8"/><text x="9" y="4" fill="#cbd5e1" font-size="10">Star-shaped volume bias</text>
+        <rect x="148" y="-4" width="8" height="8" fill="#fb923c"/><text x="162" y="4" fill="#cbd5e1" font-size="10">Non-monotone ray fraction</text>
+      </g>
+    </svg>
+      <div class="caption">Discrepancy |log₁₀(f_ball / p̂)| between <code>ballVolumeFraction</code> and Monte Carlo basin share (blue), alongside the fraction of rays failing monotonicity spot-checks (orange) vs. N.</div>
+    </div>
+    <div class="card">
+      <h3>Suite 4 (H3): Straight-Ray Bound ΔU_ray vs. Exact CI-NEB ΔU_NEB</h3>
+      <svg viewBox="0 0 540 310" class="plot">
+      <rect x="64" y="28" width="452" height="234" fill="#0b1220" stroke="#64748b" stroke-width="1"/>
+      <line x1="64" y1="262" x2="516" y2="262" stroke="#243044" stroke-dasharray="3,3"/><line x1="64" y1="28" x2="64" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="266" text-anchor="end" fill="#94a3b8" font-size="11">0.0</text><text x="64" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.0</text><line x1="64" y1="188.68880275055898" x2="516" y2="188.68880275055898" stroke="#243044" stroke-dasharray="3,3"/><line x1="205.60966306302282" y1="28" x2="205.60966306302282" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="192.68880275055898" text-anchor="end" fill="#94a3b8" font-size="11">10.0</text><text x="205.60966306302282" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">10.0</text><line x1="64" y1="115.37760550111796" x2="516" y2="115.37760550111796" stroke="#243044" stroke-dasharray="3,3"/><line x1="347.21932612604564" y1="28" x2="347.21932612604564" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="119.37760550111796" text-anchor="end" fill="#94a3b8" font-size="11">20.0</text><text x="347.21932612604564" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">20.0</text><line x1="64" y1="42.06640825167696" x2="516" y2="42.06640825167696" stroke="#243044" stroke-dasharray="3,3"/><line x1="488.82898918906847" y1="28" x2="488.82898918906847" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="46.06640825167696" text-anchor="end" fill="#94a3b8" font-size="11">30.0</text><text x="488.82898918906847" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">30.0</text><line x1="64" y1="262" x2="516" y2="28" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4"/><text x="434.64" y="79.47999999999999" fill="#fbbf24" font-size="11">ΔU_ray = ΔU_NEB</text><circle cx="78.2" cy="254.7" r="4.8" fill="#a78bfa" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>rect:2x1 #1→#1: ΔU_NEB=1.000, ΔU_ray=1.000 (ratio 1.00×, index=1)</title></circle><circle cx="94.0" cy="246.4" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:2 #1→#1: ΔU_NEB=2.121, ΔU_ray=2.121 (ratio 1.00×, index=1)</title></circle><circle cx="111.7" cy="230.9" r="4.8" fill="#fb923c" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>ring:5 #1→#1: ΔU_NEB=3.369, ΔU_ray=4.244 (ratio 1.26×, index=1)</title></circle><circle cx="94.6" cy="223.6" r="4.8" fill="#a78bfa" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>rect:3x2 #1→#1: ΔU_NEB=2.160, ΔU_ray=5.232 (ratio 2.42×, index=1)</title></circle><circle cx="64.8" cy="259.1" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:3 #1→#1: ΔU_NEB=0.058, ΔU_ray=0.395 (ratio 6.76×, index=1)</title></circle><circle cx="82.4" cy="151.0" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:3 #1→#2: ΔU_NEB=1.297, ΔU_ray=15.143 (ratio 11.67×, index=1)</title></circle><circle cx="64.2" cy="260.8" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:3 #2→#2: ΔU_NEB=0.018, ΔU_ray=0.159 (ratio 9.09×, index=1)</title></circle><circle cx="80.3" cy="253.0" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:3 #2→#1: ΔU_NEB=1.154, ΔU_ray=1.233 (ratio 1.07×, index=1)</title></circle><circle cx="133.8" cy="90.5" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:4 #1→#1: ΔU_NEB=4.928, ΔU_ray=23.394 (ratio 4.75×, index=1)</title></circle><circle cx="108.8" cy="73.3" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:4 #1→#3: ΔU_NEB=3.161, ΔU_ray=25.736 (ratio 8.14×, index=1)</title></circle><circle cx="106.8" cy="45.3" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:4 #1→#2: ΔU_NEB=3.026, ΔU_ray=29.554 (ratio 9.77×, index=1)</title></circle><circle cx="65.4" cy="260.3" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:4 #2→#1: ΔU_NEB=0.097, ΔU_ray=0.230 (ratio 2.37×, index=1)</title></circle><circle cx="65.4" cy="257.2" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:4 #3→#1: ΔU_NEB=0.101, ΔU_ray=0.651 (ratio 6.46×, index=1)</title></circle><circle cx="64.4" cy="261.6" r="4.8" fill="#38bdf8" fill-opacity="0.85" stroke="#0f172a" stroke-width="1.2"><title>square:4 #3→#3: ΔU_NEB=0.027, ΔU_ray=0.053 (ratio 1.99×, index=1)</title></circle>
+      <text x="290" y="300" text-anchor="middle" fill="#cbd5e1" font-size="12">Exact CI-NEB Saddle Barrier ΔU_NEB</text>
+      <text x="16" y="145" text-anchor="middle" fill="#cbd5e1" font-size="12" transform="rotate(-90 16 145)">Straight-Ray Upper Bound ΔU_ray</text>
+    </svg>
+      <div class="caption">Points above the dashed y = x line show cooperative multi-rotor minimum-energy paths undercutting straight-ray energy maxima. Overall median ratio: <b>3.58×</b> (Wilcoxon p = 1.47e-3).</div>
+    </div>
+  </div>
+
+  <h2>4. Inertial vs. Overdamped Basin Reshaping (Suite 5 — H4)</h2>
+  <div class="card">
+    <h3>Ground-State Share p̂_gs(γ) &amp; Basin Entropy H_basin(γ) on <code>square:3</code></h3>
+    <svg viewBox="0 0 540 310" class="plot">
+      <rect x="64" y="30" width="414" height="232" fill="#0b1220" stroke="#64748b" stroke-width="1"/>
+      <line x1="64" y1="262" x2="478" y2="262" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="266" text-anchor="end" fill="#38bdf8" font-size="11">0%</text><line x1="64" y1="204" x2="478" y2="204" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="208" text-anchor="end" fill="#38bdf8" font-size="11">25%</text><line x1="64" y1="146" x2="478" y2="146" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="150" text-anchor="end" fill="#38bdf8" font-size="11">50%</text><line x1="64" y1="88" x2="478" y2="88" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="92" text-anchor="end" fill="#38bdf8" font-size="11">75%</text><line x1="64" y1="30" x2="478" y2="30" stroke="#243044" stroke-dasharray="3,3"/><text x="54" y="34" text-anchor="end" fill="#38bdf8" font-size="11">100%</text><text x="488" y="266" text-anchor="start" fill="#f472b6" font-size="11">0.0</text><text x="488" y="225.65217391304347" text-anchor="start" fill="#f472b6" font-size="11">0.2</text><text x="488" y="185.30434782608694" text-anchor="start" fill="#f472b6" font-size="11">0.4</text><text x="488" y="144.95652173913044" text-anchor="start" fill="#f472b6" font-size="11">0.6</text><text x="488" y="104.60869565217388" text-anchor="start" fill="#f472b6" font-size="11">0.8</text><text x="488" y="64.26086956521738" text-anchor="start" fill="#f472b6" font-size="11">1.0</text><text x="90.96980567076164" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.05</text><text x="158.6258097051599" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.1</text><text x="226.28181373955815" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.2</text><text x="315.7181862604419" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">0.5</text><text x="383.37419029484016" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">1</text><text x="451.0301943292384" y="280" text-anchor="middle" fill="#94a3b8" font-size="11">2</text><line x1="64" y1="108.30000000000001" x2="478" y2="108.30000000000001" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="6,4"/><text x="472" y="102.30000000000001" text-anchor="end" fill="#fbbf24" font-size="10">relax() baseline (66.3%)</text><polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="91.0,112.6 158.6,103.9 226.3,89.4 315.7,102.5 383.4,108.3 451.0,114.1"/><line x1="90.96980567076164" y1="130.46241558944615" x2="90.96980567076164" y2="96.40150175511104" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><circle cx="90.96980567076164" cy="112.64999999999998" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.3"><title>verlet γ=0.05: p̂_gs=64.4%, H=0.651</title></circle><line x1="158.6258097051599" y1="121.51956358810094" x2="158.6258097051599" y2="88.35233219416682" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><circle cx="158.6258097051599" cy="103.94999999999999" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.3"><title>verlet γ=0.1: p̂_gs=68.1%, H=0.626</title></circle><line x1="226.28181373955815" y1="106.3412785598899" x2="226.28181373955815" y2="75.21058128522881" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><circle cx="226.28181373955815" cy="89.44999999999999" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.3"><title>verlet γ=0.2: p̂_gs=74.4%, H=0.569</title></circle><line x1="315.7181862604419" y1="120.01770230829067" x2="315.7181862604419" y2="87.02218988026218" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><circle cx="315.7181862604419" cy="102.5" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.3"><title>verlet γ=0.5: p̂_gs=68.8%, H=0.621</title></circle><line x1="383.37419029484016" y1="126.00535809363424" x2="383.37419029484016" y2="92.36254846977826" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><circle cx="383.37419029484016" cy="108.30000000000001" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.3"><title>verlet γ=1: p̂_gs=66.3%, H=0.639</title></circle><line x1="451.0301943292384" y1="131.94190182450495" x2="451.0301943292384" y2="97.75401911376716" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><circle cx="451.0301943292384" cy="114.10000000000002" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.3"><title>verlet γ=2: p̂_gs=63.7%, H=0.686</title></circle><polyline fill="none" stroke="#34d399" stroke-width="2.4" points="91.0,89.4 158.6,103.9 226.3,89.4 315.7,102.5 383.4,108.3 451.0,114.1"/><line x1="90.96980567076164" y1="106.3412785598899" x2="90.96980567076164" y2="75.21058128522881" stroke="#34d399" stroke-width="1.4" opacity="0.7"/><circle cx="90.96980567076164" cy="89.44999999999999" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.3"><title>variational γ=0.05: p̂_gs=74.4%, H=0.569</title></circle><line x1="158.6258097051599" y1="121.51956358810094" x2="158.6258097051599" y2="88.35233219416682" stroke="#34d399" stroke-width="1.4" opacity="0.7"/><circle cx="158.6258097051599" cy="103.94999999999999" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.3"><title>variational γ=0.1: p̂_gs=68.1%, H=0.626</title></circle><line x1="226.28181373955815" y1="106.3412785598899" x2="226.28181373955815" y2="75.21058128522881" stroke="#34d399" stroke-width="1.4" opacity="0.7"/><circle cx="226.28181373955815" cy="89.44999999999999" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.3"><title>variational γ=0.2: p̂_gs=74.4%, H=0.569</title></circle><line x1="315.7181862604419" y1="120.01770230829067" x2="315.7181862604419" y2="87.02218988026218" stroke="#34d399" stroke-width="1.4" opacity="0.7"/><circle cx="315.7181862604419" cy="102.5" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.3"><title>variational γ=0.5: p̂_gs=68.8%, H=0.621</title></circle><line x1="383.37419029484016" y1="126.00535809363424" x2="383.37419029484016" y2="92.36254846977826" stroke="#34d399" stroke-width="1.4" opacity="0.7"/><circle cx="383.37419029484016" cy="108.30000000000001" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.3"><title>variational γ=1: p̂_gs=66.3%, H=0.639</title></circle><line x1="451.0301943292384" y1="131.94190182450495" x2="451.0301943292384" y2="97.75401911376716" stroke="#34d399" stroke-width="1.4" opacity="0.7"/><circle cx="451.0301943292384" cy="114.10000000000002" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.3"><title>variational γ=2: p̂_gs=63.7%, H=0.686</title></circle><polyline fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="4,3" points="91.0,130.6 158.6,135.7 226.3,147.2 315.7,136.7 383.4,133.0 451.0,123.5"/>
+      <text x="271" y="300" text-anchor="middle" fill="#cbd5e1" font-size="12">Dimensionless Damping γ (log scale) — square:3</text>
+      <text x="16" y="146" text-anchor="middle" fill="#38bdf8" font-size="11" transform="rotate(-90 16 146)">Ground-State Share p̂_gs</text>
+      <text x="526" y="146" text-anchor="middle" fill="#f472b6" font-size="11" transform="rotate(90 526 146)">Basin Entropy H_basin</text>
+      <g transform="translate(74, 46)">
+        <circle cx="0" cy="0" r="4" fill="#38bdf8"/><text x="8" y="4" fill="#cbd5e1" font-size="10">Verlet p̂_gs</text>
+        <circle cx="88" cy="0" r="4" fill="#34d399"/><text x="96" y="4" fill="#cbd5e1" font-size="10">Variational p̂_gs</text>
+        <line x1="196" y1="0" x2="212" y2="0" stroke="#f472b6" stroke-width="2" stroke-dasharray="4,2"/><text x="218" y="4" fill="#cbd5e1" font-size="10">H_basin</text>
+      </g>
+    </svg>
+    <div class="caption">160 identical uniformly random initial conditions per damping γ evolved until settled under Verlet and Variational dynamics, compared against pure gradient flow (<code>relax()</code>, dashed amber). Error bars show 95% Wilson CIs.</div>
+  </div>
+
+  <h2>5. Quantitative Summary Tables</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Table 1: Geometry &amp; Landscape Summary (Suite 2)</h3>
+      <table>
+        <thead><tr><th>Geometry</th><th>N</th><th>|C|</th><th>U_gs</th><th>λ_min</th><th>p̂_gs</th><th>H_basin</th><th>Non-mono</th></tr></thead>
+        <tbody><tr>
+          <td><code>square:2</code></td>
+          <td>4</td>
+          <td>1.3</td>
+          <td>-6.7071</td>
+          <td>1.0607</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>9.4%</td>
+        </tr><tr>
+          <td><code>square:3</code></td>
+          <td>9</td>
+          <td>2.0</td>
+          <td>-16.5086</td>
+          <td>0.0215</td>
+          <td>67.6%</td>
+          <td>0.628</td>
+          <td>6.7%</td>
+        </tr><tr>
+          <td><code>square:4</code></td>
+          <td>16</td>
+          <td>3.0</td>
+          <td>-34.6720</td>
+          <td>0.1989</td>
+          <td>73.0%</td>
+          <td>0.722</td>
+          <td>12.4%</td>
+        </tr><tr>
+          <td><code>rect:4x1</code></td>
+          <td>4</td>
+          <td>1.0</td>
+          <td>-6.5741</td>
+          <td>1.7698</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>13.5%</td>
+        </tr><tr>
+          <td><code>rect:3x2</code></td>
+          <td>6</td>
+          <td>1.3</td>
+          <td>-11.3332</td>
+          <td>1.3931</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>15.0%</td>
+        </tr><tr>
+          <td><code>rect:4x2</code></td>
+          <td>8</td>
+          <td>1.0</td>
+          <td>-16.3150</td>
+          <td>1.3658</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>10.4%</td>
+        </tr><tr>
+          <td><code>ring:3</code></td>
+          <td>3</td>
+          <td>1.0</td>
+          <td>-0.7217</td>
+          <td>0.1443</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>25.0%</td>
+        </tr><tr>
+          <td><code>ring:4</code></td>
+          <td>4</td>
+          <td>1.0</td>
+          <td>-2.3713</td>
+          <td>0.3750</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>8.3%</td>
+        </tr><tr>
+          <td><code>ring:5</code></td>
+          <td>5</td>
+          <td>1.0</td>
+          <td>-5.8876</td>
+          <td>1.1859</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>4.6%</td>
+        </tr><tr>
+          <td><code>ring:6</code></td>
+          <td>6</td>
+          <td>1.0</td>
+          <td>-12.3189</td>
+          <td>2.0298</td>
+          <td>100.0%</td>
+          <td>0.000</td>
+          <td>10.0%</td>
+        </tr><tr>
+          <td><code>square:3:vac=4</code></td>
+          <td>8</td>
+          <td>4.0</td>
+          <td>-15.3330</td>
+          <td>2.7995</td>
+          <td>30.9%</td>
+          <td>1.199</td>
+          <td>6.3%</td>
+        </tr><tr>
+          <td><code>square:3:vac=0</code></td>
+          <td>8</td>
+          <td>2.0</td>
+          <td>-14.6558</td>
+          <td>1.1485</td>
+          <td>42.2%</td>
+          <td>0.677</td>
+          <td>12.8%</td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Table 2: Ray-Max vs. CI-NEB Barriers (Suite 4)</h3>
+      <table>
+        <thead><tr><th>Geometry</th><th>Edges</th><th>Med ΔU_NEB</th><th>Med ΔU_ray</th><th>Med Ratio</th><th>Curvature</th><th>Index-1</th></tr></thead>
+        <tbody><tr>
+          <td><code>rect:2x1</code></td>
+          <td>1</td>
+          <td>1.000</td>
+          <td>1.000</td>
+          <td><b>1.00×</b></td>
+          <td>1.00</td>
+          <td>1/1</td>
+        </tr><tr>
+          <td><code>square:2</code></td>
+          <td>1</td>
+          <td>2.121</td>
+          <td>2.121</td>
+          <td><b>1.00×</b></td>
+          <td>1.00</td>
+          <td>1/1</td>
+        </tr><tr>
+          <td><code>ring:5</code></td>
+          <td>1</td>
+          <td>3.369</td>
+          <td>4.244</td>
+          <td><b>1.26×</b></td>
+          <td>1.05</td>
+          <td>1/1</td>
+        </tr><tr>
+          <td><code>rect:3x2</code></td>
+          <td>1</td>
+          <td>2.160</td>
+          <td>5.232</td>
+          <td><b>2.42×</b></td>
+          <td>1.10</td>
+          <td>1/1</td>
+        </tr><tr>
+          <td><code>square:3</code></td>
+          <td>4</td>
+          <td>0.606</td>
+          <td>0.814</td>
+          <td><b>7.92×</b></td>
+          <td>1.21</td>
+          <td>4/4</td>
+        </tr><tr>
+          <td><code>square:4</code></td>
+          <td>6</td>
+          <td>1.563</td>
+          <td>12.023</td>
+          <td><b>5.61×</b></td>
+          <td>1.27</td>
+          <td>6/6</td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

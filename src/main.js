@@ -1361,6 +1361,22 @@ window.__ml = {
         draw();
         updateDiagnostics();
     },
+    setMode,
+    importDoc: (raw) => {
+        const doc = typeof raw === 'string' ? importJSON(raw) : validate(raw);
+        const skipped = applyDoc(doc);
+        draw();
+        return skipped;
+    },
+    selectCatalogEntry: (id) => {
+        const entry = catalog.find((e) => e.id === id);
+        if (entry) loadCatalogEntry(entry);
+        return !!entry;
+    },
+    computeModes: () => {
+        $('analyze').click();
+        return modeAnim;
+    },
     persist,
 };
 

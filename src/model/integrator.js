@@ -72,7 +72,10 @@ export function variationalStep(state, pairs, params, h, opts = {}) {
 
     const qmid = new Float64Array(n);
     const F = new Float64Array(n);
+    let converged = false;
+    let iterations = 0;
     for (let iter = 0; iter < maxIter; iter++) {
+        iterations = iter + 1;
         for (let i = 0; i < n; i++) qmid[i] = 0.5 * (q[i] + q1[i]);
         const gU = gradient(qmid, pairs, n);
         let norm = 0;
@@ -80,7 +83,10 @@ export function variationalStep(state, pairs, params, h, opts = {}) {
             F[i] = a * (q1[i] - q[i]) + 0.5 * h * gU[i] - p[i];
             norm += F[i] * F[i];
         }
-        if (Math.sqrt(norm) < tol) break;
+        if (Math.sqrt(norm) < tol) {
+            converged = true;
+            break;
+        }
 
         // Jacobian dF/dq1 = a·Identity + (h/4) H(qmid)
         const H = hessian(qmid, pairs, n);
@@ -96,6 +102,10 @@ export function variationalStep(state, pairs, params, h, opts = {}) {
         for (let i = 0; i < n; i++) q1[i] += dq[i];
     }
 
+    if (typeof opts.diagnostics === 'function') {
+        opts.diagnostics({converged, iterations});
+    }
+
     for (let i = 0; i < n; i++) qmid[i] = 0.5 * (q[i] + q1[i]);
     const gU = gradient(qmid, pairs, n);
     const b = I / h - 0.5 * gamma;
@@ -104,11 +114,13 @@ export function variationalStep(state, pairs, params, h, opts = {}) {
         const p1 = b * (q1[i] - q[i]) - 0.5 * h * gU[i];
         thetaDot[i] = p1 / I;
     }
-    return {theta: q1, thetaDot};
+    return opts.diagnostics === true
+        ? {theta: q1, thetaDot, converged, newtonIters: iterations}
+        : {theta: q1, thetaDot};
 }
 
 /** Dispatch by name. */
-export function step(state, pairs, params, h, method = 'verlet') {
-    if (method === 'variational') return variationalStep(state, pairs, params, h);
+export function step(state, pairs, params, h, method = 'verlet', opts = {}) {
+    if (method === 'variational') return variationalStep(state, pairs, params, h, opts);
     return verletStep(state, pairs, params, h);
 }

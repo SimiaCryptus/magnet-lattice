@@ -1,0 +1,6 @@
+digraph MagnetLatticeTransitions {
+  rankdir=BT;
+  node [shape=circle, fontname="monospace"];
+  s1 [label="#1\nU=-5.8876", style=filled, fillcolor="#4f92da", fontcolor=white];
+  s1 -> s1 [label="dU=4.244 x26", penwidth=5.70];
+}

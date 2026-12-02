@@ -1,0 +1,20 @@
+digraph MagnetLatticeTransitions {
+  rankdir=BT;
+  node [shape=circle, fontname="monospace"];
+  s1 [label="#1\nU=-15.3330", style=filled, fillcolor="#4f92da", fontcolor=white];
+  s2 [label="#2\nU=-12.1223", style=filled, fillcolor="#4f92da", fontcolor=white];
+  s3 [label="#3\nU=-11.8145", style=filled, fillcolor="#4f92da", fontcolor=white];
+  s4 [label="#4\nU=-9.6108", style=filled, fillcolor="#4f92da", fontcolor=white];
+  s1 -> s1 [label="dU=13.491 x4", penwidth=3.00];
+  s1 -> s2 [label="dU=6.894 x31", penwidth=5.95];
+  s1 -> s3 [label="dU=20.788 x1", penwidth=1.00];
+  s2 -> s1 [label="dU=1.283 x14", penwidth=4.81];
+  s2 -> s2 [label="dU=1.112 x5", penwidth=3.32];
+  s2 -> s3 [label="dU=4.994 x18", penwidth=5.17];
+  s2 -> s4 [label="dU=6.372 x5", penwidth=3.32];
+  s3 -> s1 [label="dU=6.067 x4", penwidth=3.00];
+  s3 -> s2 [label="dU=2.773 x20", penwidth=5.32];
+  s3 -> s3 [label="dU=1.852 x6", penwidth=3.58];
+  s4 -> s2 [label="dU=2.269 x36", penwidth=6.17];
+  s4 -> s4 [label="dU=9.458 x4", penwidth=3.00];
+}
