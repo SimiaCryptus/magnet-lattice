@@ -126,8 +126,20 @@ describe('cli runner: simulate, relax, landscape & formatRows', () => {
     });
 
     it('runLandscape is byte-for-byte deterministic for the same seed', () => {
-        const a = runLandscape({preset: 'square:2', starts: 20, basins: true, randomDirs: 4, seed: 42});
-        const b = runLandscape({preset: 'square:2', starts: 20, basins: true, randomDirs: 4, seed: 42});
+        const a = runLandscape({
+            preset: 'square:2',
+            starts: 20,
+            basins: true,
+            randomDirs: 4,
+            seed: 42,
+        });
+        const b = runLandscape({
+            preset: 'square:2',
+            starts: 20,
+            basins: true,
+            randomDirs: 4,
+            seed: 42,
+        });
         assert(formatRows(a.states, 'jsonl') === formatRows(b.states, 'jsonl'));
         assert(a.edgesCSV === b.edgesCSV);
         assert(formatRows(a.states, 'csv').startsWith('geometry,N,seed,stateId,'));
@@ -143,12 +155,18 @@ describe('neb: climbing-image nudged elastic band', () => {
             ],
             {k: 1, m: 1},
         );
-        const res = ciNeb(new Float64Array([0, 0]), new Float64Array([Math.PI, Math.PI]), pairs, 2, {
-            images: 15,
-            maxIter: 800,
-            tol: 1e-6,
-            midpoint: new Float64Array([1.2, -1.2]),
-        });
+        const res = ciNeb(
+            new Float64Array([0, 0]),
+            new Float64Array([Math.PI, Math.PI]),
+            pairs,
+            2,
+            {
+                images: 15,
+                maxIter: 800,
+                tol: 1e-6,
+                midpoint: new Float64Array([1.2, -1.2]),
+            },
+        );
         assertClose(res.barrier, 1.0, 1e-4, `barrier ${res.barrier}`);
         assert(res.morseIndex === 1, `expected Morse index 1, got ${res.morseIndex}`);
     });

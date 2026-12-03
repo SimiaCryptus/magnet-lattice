@@ -10,9 +10,7 @@
  */
 export function transitionGraphToCSV(graph) {
     const lines = ['from,to,count,barrier'];
-    const edges = graph.edges
-        .slice()
-        .sort((a, b) => a.from - b.from || a.to - b.to);
+    const edges = graph.edges.slice().sort((a, b) => a.from - b.from || a.to - b.to);
     for (const e of edges) {
         const b = Number.isFinite(e.barrier) ? e.barrier.toFixed(6) : '';
         lines.push(`${e.from},${e.to},${e.count},${b}`);
@@ -29,12 +27,18 @@ export function transitionGraphToCSV(graph) {
  */
 export function transitionGraphToDOT(graph, opts = {}) {
     const name = opts.name ?? 'MagnetLatticeTransitions';
-    const lines = [`digraph ${name} {`, '  rankdir=BT;', '  node [shape=circle, fontname="monospace"];'];
+    const lines = [
+        `digraph ${name} {`,
+        '  rankdir=BT;',
+        '  node [shape=circle, fontname="monospace"];',
+    ];
 
     const nodes = graph.nodes.slice().sort((a, b) => a.energy - b.energy);
     for (const nd of nodes) {
         const label = `#${nd.id}\\nU=${nd.energy.toFixed(4)}`;
-        const style = nd.saddle ? 'style=filled, fillcolor="#8a5c66", fontcolor=white' : 'style=filled, fillcolor="#4f92da", fontcolor=white';
+        const style = nd.saddle
+            ? 'style=filled, fillcolor="#8a5c66", fontcolor=white'
+            : 'style=filled, fillcolor="#4f92da", fontcolor=white';
         lines.push(`  s${nd.id} [label="${label}", ${style}];`);
     }
 

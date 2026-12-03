@@ -4,15 +4,15 @@
 
 ### Central Scientific Question
 
-*In finite, open-boundary 2D lattices of freely rotating magnetic dipoles, how do cluster geometry, frustration, and finite rotational inertia decouple **local linear stability** ($\lambda_{\min}$) from **global basin geometry** (Monte Carlo basin share, directional escape radii, ray monotonicity, and inter-basin barriers), and when do low-cost 1D ray probes faithfully capture high-dimensional energy-landscape topology?*
+_In finite, open-boundary 2D lattices of freely rotating magnetic dipoles, how do cluster geometry, frustration, and finite rotational inertia decouple **local linear stability** ($\lambda_{\min}$) from **global basin geometry** (Monte Carlo basin share, directional escape radii, ray monotonicity, and inter-basin barriers), and when do low-cost 1D ray probes faithfully capture high-dimensional energy-landscape topology?_
 
 Finite 2D dipolar clusters sit between the continuously degenerate infinite-lattice limit (Belobrov–Gekht–Ignatchenko / Prakash–Henley) and discrete Ising-like artificial spin ice. Because every rotor has a continuous angle $\theta_i \in S^1$, open boundaries lift continuous microvortex degeneracies into a rugged landscape of multistable minima, soft modes, and folded basins. Systematically quantifying this landscape—and contrasting overdamped gradient-flow basins with inertial damped-Lagrangian basins—yields concrete, falsifiable results for both condensed-matter / nonlinear-dynamics physics and computational energy-landscape methodology.
 
 ### Target Publication Venues
 
-1. ***Physical Review E* (APS — Statistical, Nonlinear, Biological, and Soft Matter Physics):** Primary physics target. Values rigorous finite-size scaling, phase/regime diagrams, statistical error bars, and clear connection to dipolar spin lattices and nonlinear basin stability.
-1. ***Chaos: An Interdisciplinary Journal of Nonlinear Science* (AIP):** Strong fit if the paper emphasizes basin-of-attraction geometry, non-monotone/folded basin boundaries, and inertial vs. overdamped basin reshaping in coupled Hamiltonian/damped rotor networks.
-1. ***Journal of Open Source Software* (JOSS) or *Computer Physics Communications* (CPC):** Complementary software/methods venue if packaged with the validated Node.js CLI, CI-NEB saddle finder, and interactive browser lab.
+1. **_Physical Review E_ (APS — Statistical, Nonlinear, Biological, and Soft Matter Physics):** Primary physics target. Values rigorous finite-size scaling, phase/regime diagrams, statistical error bars, and clear connection to dipolar spin lattices and nonlinear basin stability.
+1. **_Chaos: An Interdisciplinary Journal of Nonlinear Science_ (AIP):** Strong fit if the paper emphasizes basin-of-attraction geometry, non-monotone/folded basin boundaries, and inertial vs. overdamped basin reshaping in coupled Hamiltonian/damped rotor networks.
+1. **_Journal of Open Source Software_ (JOSS) or _Computer Physics Communications_ (CPC):** Complementary software/methods venue if packaged with the validated Node.js CLI, CI-NEB saddle finder, and interactive browser lab.
 1. **Preprint classification:** `cond-mat.stat-mech` (primary) with cross-lists to `nlin.CD` (Chaotic Dynamics) and `physics.comp-ph`.
 
 ---
@@ -22,24 +22,24 @@ Finite 2D dipolar clusters sit between the continuously degenerate infinite-latt
 Tied directly to the four literature gaps identified in [prior-work.md](./prior-work.md):
 
 1. **RQ1 (Linear vs. Non-Local Stability — Gap 1):** Does linear stiffness ($\lambda_{\min}$) predict global basin stability ($\hat{p}$) or single-core escape radius ($\delta_{\text{single}}^{\min}$) in finite 2D dipolar clusters?
-   - **H1:** In frustrated open square clusters ($L \times L$ for $L \ge 3$) and vacancy-defected lattices, $\lambda_{\min}$ is weakly or negatively correlated with Monte Carlo basin share $\hat{p}$ (Spearman $\rho < 0.3$): ground-state or near-ground vortex/microvortex states with soft boundary modes ($\lambda_{\min} \ll \lambda_{\max}$) still command a dominant share of configuration-space volume, whereas stiffer higher-energy metastable states have smaller basins.
-   - *Confirm:* Spearman $\rho(\lambda_{\min}, \hat{p}) < 0.3$ across $L \in \{3, 4, 5\}$ with 95% bootstrap CI excluding large positive correlation, and ground-state $\hat{p}$ remaining largest despite low $\lambda_{\min}$.
-   - *Refute:* Strong monotonic positive correlation ($\rho > 0.7$) across geometries showing linear stiffness suffices to rank global stability.
+    - **H1:** In frustrated open square clusters ($L \times L$ for $L \ge 3$) and vacancy-defected lattices, $\lambda_{\min}$ is weakly or negatively correlated with Monte Carlo basin share $\hat{p}$ (Spearman $\rho < 0.3$): ground-state or near-ground vortex/microvortex states with soft boundary modes ($\lambda_{\min} \ll \lambda_{\max}$) still command a dominant share of configuration-space volume, whereas stiffer higher-energy metastable states have smaller basins.
+    - _Confirm:_ Spearman $\rho(\lambda_{\min}, \hat{p}) < 0.3$ across $L \in \{3, 4, 5\}$ with 95% bootstrap CI excluding large positive correlation, and ground-state $\hat{p}$ remaining largest despite low $\lambda_{\min}$.
+    - _Refute:_ Strong monotonic positive correlation ($\rho > 0.7$) across geometries showing linear stiffness suffices to rank global stability.
 
 1. **RQ2 (Basin Convexity & Star-Shaped Volume Bias — Gap 2):** How accurately does the star-shaped radial estimator `ballVolumeFraction` ($f_{\text{ball}}$) approximate unbiased Monte Carlo basin stability ($\hat{p}$) as $N$ grows?
-   - **H2:** Because $f_{\text{ball}} \propto \frac{1}{R}\sum \delta_r^N$ amplifies the largest ray radii exponentially in $N$ and assumes star-shaped basins, the ratio $f_{\text{ball}} / \hat{p}$ diverges systematically with $N$ as the fraction of non-monotone rays (`nonMonotone / totalRays`) increases, failing cleanly above a critical cluster size $N_c \approx 9\text{--}16$.
-   - *Confirm:* Statistically significant growth in $|\log(f_{\text{ball}} / \hat{p})|$ and non-monotone ray fraction with $N$, with calibration error exceeding $2\times$ for $N \ge 16$.
-   - *Refute:* $f_{\text{ball}}$ remains within $\pm 25\%$ of $\hat{p}$ up to $N = 25$ and non-monotone rays stay below $5\%$.
+    - **H2:** Because $f_{\text{ball}} \propto \frac{1}{R}\sum \delta_r^N$ amplifies the largest ray radii exponentially in $N$ and assumes star-shaped basins, the ratio $f_{\text{ball}} / \hat{p}$ diverges systematically with $N$ as the fraction of non-monotone rays (`nonMonotone / totalRays`) increases, failing cleanly above a critical cluster size $N_c \approx 9\text{--}16$.
+    - _Confirm:_ Statistically significant growth in $|\log(f_{\text{ball}} / \hat{p})|$ and non-monotone ray fraction with $N$, with calibration error exceeding $2\times$ for $N \ge 16$.
+    - _Refute:_ $f_{\text{ball}}$ remains within $\pm 25\%$ of $\hat{p}$ up to $N = 25$ and non-monotone rays stay below $5\%$.
 
 1. **RQ3 (Ray-Maximum Barriers vs. True Saddle Heights — Gap 3):** How tight is the straight-ray energy maximum ($\Delta U_{\text{ray}}$) compared to true index-1 minimum-energy-path (MEP / CI-NEB) saddle barriers ($\Delta U_{\text{NEB}}$)?
-   - **H3:** For 2-magnet and quasi-1D chain geometries, the softest normal-mode ray matches $\Delta U_{\text{NEB}}$ within $10\%$; for 2D frustrated clusters ($L \ge 3$), cooperative multi-rotor relaxation along curved paths undercuts the straight-ray bound so that $\Delta U_{\text{ray}} / \Delta U_{\text{NEB}}$ grows systematically with $N$ (exceeding $1.5\times$ by $L = 4$).
-   - *Confirm:* Median barrier ratio $\Delta U_{\text{ray}} / \Delta U_{\text{NEB}} > 1.5$ for $L = 4$ with Wilcoxon signed-rank $p < 0.01$.
-   - *Refute:* Straight normal-mode rays remain within $15\%$ of CI-NEB barriers across all tested 2D clusters.
+    - **H3:** For 2-magnet and quasi-1D chain geometries, the softest normal-mode ray matches $\Delta U_{\text{NEB}}$ within $10\%$; for 2D frustrated clusters ($L \ge 3$), cooperative multi-rotor relaxation along curved paths undercuts the straight-ray bound so that $\Delta U_{\text{ray}} / \Delta U_{\text{NEB}}$ grows systematically with $N$ (exceeding $1.5\times$ by $L = 4$).
+    - _Confirm:_ Median barrier ratio $\Delta U_{\text{ray}} / \Delta U_{\text{NEB}} > 1.5$ for $L = 4$ with Wilcoxon signed-rank $p < 0.01$.
+    - _Refute:_ Straight normal-mode rays remain within $15\%$ of CI-NEB barriers across all tested 2D clusters.
 
 1. **RQ4 (Inertial vs. Overdamped Basin Reshaping — Gap 4):** How does finite rotational inertia (parameterized by dimensionless damping $\tilde{\gamma} = \gamma / \sqrt{I k m^2}$) alter basin-of-attraction shares relative to pure gradient flow (`relax`)?
-   - **H4:** In the underdamped regime ($\tilde{\gamma} \lesssim 0.2$), inertial overshoot allows trajectories initialized inside shallow metastable gradient-flow basins to traverse low barriers and settle into deeper ground-state basins, increasing the ground-state basin share $\hat{p}_{\text{gs}}(\tilde{\gamma})$ relative to the overdamped limit ($\tilde{\gamma} \to \infty$ / `relax()`).
-   - *Confirm:* Statistically significant increase in $\hat{p}_{\text{gs}}(\tilde{\gamma})$ as $\tilde{\gamma}$ decreases from $2.0$ to $0.05$ across $L \in \{3, 4\}$ (two-proportion $z$-test / permutation test $p < 0.01$), converging back to the `relax()` share at high $\tilde{\gamma}$.
-   - *Refute:* $\hat{p}_{\text{gs}}(\tilde{\gamma})$ is invariant (within binomial SE) across $\tilde{\gamma} \in [0.05, 2.0]$, or decreases due to chaotic trapping in higher-energy basins.
+    - **H4:** In the underdamped regime ($\tilde{\gamma} \lesssim 0.2$), inertial overshoot allows trajectories initialized inside shallow metastable gradient-flow basins to traverse low barriers and settle into deeper ground-state basins, increasing the ground-state basin share $\hat{p}_{\text{gs}}(\tilde{\gamma})$ relative to the overdamped limit ($\tilde{\gamma} \to \infty$ / `relax()`).
+    - _Confirm:_ Statistically significant increase in $\hat{p}_{\text{gs}}(\tilde{\gamma})$ as $\tilde{\gamma}$ decreases from $2.0$ to $0.05$ across $L \in \{3, 4\}$ (two-proportion $z$-test / permutation test $p < 0.01$), converging back to the `relax()` share at high $\tilde{\gamma}$.
+    - _Refute:_ $\hat{p}_{\text{gs}}(\tilde{\gamma})$ is invariant (within binomial SE) across $\tilde{\gamma} \in [0.05, 2.0]$, or decreases due to chaotic trapping in higher-energy basins.
 
 ---
 
@@ -51,9 +51,9 @@ All five suites are designed to execute via the Node.js CLI specified in [cli-pl
 
 - **Goal:** Establish numerical credibility against analytical benchmarks and verify Node.js/Playwright parity.
 - **Experiments:**
-  - 2-magnet dimer (`rect:2x1`): verify ground state $U = -2$, Hessian $[[2,1],[1,2]]$, normal modes $\omega = 1, \sqrt{3}$, mode escape radii $\delta = \pi/\sqrt{2}$, and barriers $\Delta U = 1, 3$.
-  - $2\times 2$ square (`square:2`): verify microvortex ground state and $D_4 \times \mathbb{Z}_2$ orbit counts.
-  - Symplectic integration convergence: `verlet` vs. `variational` across $h \in \{0.04, 0.02, 0.01, 0.005\}$ for $T = 200$ time units, confirming $\mathcal{O}(h^2)$ energy-error scaling and non-secular bounds.
+    - 2-magnet dimer (`rect:2x1`): verify ground state $U = -2$, Hessian $[[2,1],[1,2]]$, normal modes $\omega = 1, \sqrt{3}$, mode escape radii $\delta = \pi/\sqrt{2}$, and barriers $\Delta U = 1, 3$.
+    - $2\times 2$ square (`square:2`): verify microvortex ground state and $D_4 \times \mathbb{Z}_2$ orbit counts.
+    - Symplectic integration convergence: `verlet` vs. `variational` across $h \in \{0.04, 0.02, 0.01, 0.005\}$ for $T = 200$ time units, confirming $\mathcal{O}(h^2)$ energy-error scaling and non-secular bounds.
 - **CLI command:** `node tools/cli.mjs verify` and `sweep` over $h$.
 - **Budget:** $< 1$ minute on 4 CPU cores.
 
@@ -61,10 +61,10 @@ All five suites are designed to execute via the Node.js CLI specified in [cli-pl
 
 - **Goal:** Map stationary-point multiplicity $|\mathcal{C}|$, saddle fraction, order parameters ($M_{\text{net}}, \Gamma, M_{\text{stag}}$), $\lambda_{\min}$, and basin shares across lattice topologies.
 - **Independent variables:**
-  - Square clusters `square:L` for $L \in \{2, 3, 4, 5\}$ ($N \in \{4, 9, 16, 25\}$).
-  - Aspect-ratio rectangles `rect:WxH` with $W \times H \in \{4\times 1, 6\times 1, 4\times 2, 6\times 2, 5\times 3\}$ (probing the ferromagnetic-chain to 2D-vortex crossover).
-  - Circular rings `ring:N` for $N \in \{3, 4, 5, 6, 8\}$ (odd vs. even geometric frustration).
-  - Single-vacancy defects in `square:4` (removing corner, edge, or interior magnet).
+    - Square clusters `square:L` for $L \in \{2, 3, 4, 5\}$ ($N \in \{4, 9, 16, 25\}$).
+    - Aspect-ratio rectangles `rect:WxH` with $W \times H \in \{4\times 1, 6\times 1, 4\times 2, 6\times 2, 5\times 3\}$ (probing the ferromagnetic-chain to 2D-vortex crossover).
+    - Circular rings `ring:N` for $N \in \{3, 4, 5, 6, 8\}$ (odd vs. even geometric frustration).
+    - Single-vacancy defects in `square:4` (removing corner, edge, or interior magnet).
 - **Fixed controls:** $k = m = I = 1.0$, `starts = 2000` (500 for $L = 5$), `randomDirs = 32`, `bisectTol = 2e-3`, `spotChecks = 6`.
 - **Seeds:** 5 independent seeds per geometry.
 - **Dependent metrics:** $|\mathcal{C}|$, $\lambda_{\min}$, $\hat{p} \pm \text{SE}$, $\delta_{\text{single}}^{\min}$, $\delta_{\text{mode}}^{\min}$, $M_{\text{net}}$, $\Gamma$, $M_{\text{stag}}$.
@@ -114,14 +114,14 @@ All five suites are designed to execute via the Node.js CLI specified in [cli-pl
 
 ### Planned Figures & Tables
 
-| Artifact | Content | Data Source / CLI Command |
-| :--- | :--- | :--- |
-| **Figure 1** | System schematic: 2D dipole geometry, coupling-matrix heatmap, eigen-spectrum, and transition graph for `square:3` | `cli.mjs render --input results/suite2/square3/catalog.json` |
-| **Figure 2** | Linear vs. global stability scatter ($\lambda_{\min}$ vs. $\hat{p}$ and $\delta_{\text{single}}^{\min}$) across `square:L`, `rect:WxH`, and `ring:N` (tests H1) | Suite 2 `states.jsonl` |
-| **Figure 3** | Basin convexity breakdown: $f_{\text{ball}} / \hat{p}$ and non-monotone ray fraction vs. $N$ (tests H2) | Suite 3 `states.jsonl` |
-| **Figure 4** | Ray-maximum barrier $\Delta U_{\text{ray}}$ vs. exact CI-NEB saddle height $\Delta U_{\text{NEB}}$ and example curved MEP (tests H3) | Suite 4 `barriers.jsonl` |
-| **Figure 5** | Inertial basin reshaping: ground-state share $\hat{p}_{\text{gs}}(\tilde{\gamma})$ and basin entropy $H_{\text{basin}}(\tilde{\gamma})$ vs. damping $\tilde{\gamma}$ (tests H4) | Suite 5 `summary.jsonl` |
-| **Table 1** | Quantitative summary of all tested geometries ($N$, $\lvert\mathcal{C}\rvert$, $U_{\text{gs}}$, $\lambda_{\min}$, $\hat{p}_{\text{gs}}$, $H_{\text{basin}}$, non-monotone fraction) | Suite 2 & Suite 3 aggregated CSV |
+| Artifact     | Content                                                                                                                                                                             | Data Source / CLI Command                                    |
+| :----------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------- |
+| **Figure 1** | System schematic: 2D dipole geometry, coupling-matrix heatmap, eigen-spectrum, and transition graph for `square:3`                                                                  | `cli.mjs render --input results/suite2/square3/catalog.json` |
+| **Figure 2** | Linear vs. global stability scatter ($\lambda_{\min}$ vs. $\hat{p}$ and $\delta_{\text{single}}^{\min}$) across `square:L`, `rect:WxH`, and `ring:N` (tests H1)                     | Suite 2 `states.jsonl`                                       |
+| **Figure 3** | Basin convexity breakdown: $f_{\text{ball}} / \hat{p}$ and non-monotone ray fraction vs. $N$ (tests H2)                                                                             | Suite 3 `states.jsonl`                                       |
+| **Figure 4** | Ray-maximum barrier $\Delta U_{\text{ray}}$ vs. exact CI-NEB saddle height $\Delta U_{\text{NEB}}$ and example curved MEP (tests H3)                                                | Suite 4 `barriers.jsonl`                                     |
+| **Figure 5** | Inertial basin reshaping: ground-state share $\hat{p}_{\text{gs}}(\tilde{\gamma})$ and basin entropy $H_{\text{basin}}(\tilde{\gamma})$ vs. damping $\tilde{\gamma}$ (tests H4)     | Suite 5 `summary.jsonl`                                      |
+| **Table 1**  | Quantitative summary of all tested geometries ($N$, $\lvert\mathcal{C}\rvert$, $U_{\text{gs}}$, $\lambda_{\min}$, $\hat{p}_{\text{gs}}$, $H_{\text{basin}}$, non-monotone fraction) | Suite 2 & Suite 3 aggregated CSV                             |
 
 ---
 
@@ -138,9 +138,9 @@ All five suites are designed to execute via the Node.js CLI specified in [cli-pl
 
 ### Working Title Candidates
 
-1. *Linear Stiffness vs. Global Basin Geometry in Finite Two-Dimensional Dipolar Rotor Lattices*
-1. *Energy Landscapes, Folded Basins, and Inertial Reshaping in Planar Arrays of Rotating Magnets*
-1. *Probing Frustrated Dipolar Rotor Landscapes: From Ray Bisection to Exact Saddle Pathways*
+1. _Linear Stiffness vs. Global Basin Geometry in Finite Two-Dimensional Dipolar Rotor Lattices_
+1. _Energy Landscapes, Folded Basins, and Inertial Reshaping in Planar Arrays of Rotating Magnets_
+1. _Probing Frustrated Dipolar Rotor Landscapes: From Ray Bisection to Exact Saddle Pathways_
 
 ### Draft Abstract Pitch
 
@@ -163,17 +163,17 @@ Arrays of freely rotating magnetic disks on planar lattices realize a clean, tun
 
 ### Key Risks & Mitigations
 
-| Risk | Impact | Mitigation |
-| :--- | :--- | :--- |
-| **Incomplete cataloguing at large $N$** | Underestimated $\lvert\mathcal{C}\rvert$ and biased transition graphs | Track discovery curves (new states vs. starts), use warm-started boundary sweeps, and report Chao1/unseen-state bounds. |
-| **Point-dipole idealization** | Physical 3D-printed disks have finite aspect ratio ($r/D$ multipoles) | Explicitly scope the paper to the classical point-dipole model; note finite-disk multipole corrections as future work. |
-| **Integrator / step-size artifacts in Suite 5** | Chaotic trajectories sensitive to $h$ could masquerade as inertial physics | Cross-check every $\tilde{\gamma}$ with both `verlet` and `variational` at $h$ and $h/2$, requiring statistical invariance of $\hat{p}(\tilde{\gamma})$. |
-| **Non-$D_4$ symmetry omission** | Overcounting degenerate states on rings / triangular lattices | Implement generalized $D_n$ symmetry detection before running Suite 2 on rings/triangles. |
-| **Unify saddle thresholds** | Threshold mismatch ($-10^{-7}$ vs. $-10^{-9}$) could misclassify near-marginal modes | Standardize on a single documented threshold ($\lambda < -10^{-7}$ for unstable, $\lvert\lambda\rvert \le 10^{-6}$ for marginal) and inspect sensitivity. |
+| Risk                                            | Impact                                                                               | Mitigation                                                                                                                                                |
+| :---------------------------------------------- | :----------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Incomplete cataloguing at large $N$**         | Underestimated $\lvert\mathcal{C}\rvert$ and biased transition graphs                | Track discovery curves (new states vs. starts), use warm-started boundary sweeps, and report Chao1/unseen-state bounds.                                   |
+| **Point-dipole idealization**                   | Physical 3D-printed disks have finite aspect ratio ($r/D$ multipoles)                | Explicitly scope the paper to the classical point-dipole model; note finite-disk multipole corrections as future work.                                    |
+| **Integrator / step-size artifacts in Suite 5** | Chaotic trajectories sensitive to $h$ could masquerade as inertial physics           | Cross-check every $\tilde{\gamma}$ with both `verlet` and `variational` at $h$ and $h/2$, requiring statistical invariance of $\hat{p}(\tilde{\gamma})$.  |
+| **Non-$D_4$ symmetry omission**                 | Overcounting degenerate states on rings / triangular lattices                        | Implement generalized $D_n$ symmetry detection before running Suite 2 on rings/triangles.                                                                 |
+| **Unify saddle thresholds**                     | Threshold mismatch ($-10^{-7}$ vs. $-10^{-9}$) could misclassify near-marginal modes | Standardize on a single documented threshold ($\lambda < -10^{-7}$ for unstable, $\lvert\lambda\rvert \le 10^{-6}$ for marginal) and inspect sensitivity. |
 
 ### Phased Execution Roadmap
 
 1. **Phase 1 (Weeks 1–2) — CLI, PRNG & Validation:** Implement `src/math/prng.js`, `src/model/presets.js`, `tools/cli.mjs`, and `tools/worker.mjs`; run Suite 1 and Playwright parity verification.
 1. **Phase 2 (Weeks 3–4) — Extensions & Pilot Sweeps:** Add generalized $D_n$ symmetry support and `src/model/neb.js` (CI-NEB); run small-scale pilots of Suites 2–5 to calibrate `starts`, `randomDirs`, and runtime budgets.
 1. **Phase 3 (Weeks 5–7) — Full Experiments & Theory:** Execute full Suites 2–5 with archived configs and `run-meta.json` manifests; complete analytical small-cluster derivations and finite-size $\lambda_0(L)$ scaling analysis.
-1. **Phase 4 (Weeks 8–10) — Figures, Writing & Reproducibility Package:** Generate Figures 1–5 and Table 1 directly from CLI outputs, draft manuscript for *Physical Review E* / *Chaos*, and bundle a one-command reproduction script.
+1. **Phase 4 (Weeks 8–10) — Figures, Writing & Reproducibility Package:** Generate Figures 1–5 and Table 1 directly from CLI outputs, draft manuscript for _Physical Review E_ / _Chaos_, and bundle a one-command reproduction script.

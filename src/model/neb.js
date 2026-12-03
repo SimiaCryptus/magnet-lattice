@@ -41,7 +41,9 @@ export function closestSymmetryImage(thetaA, thetaB, ops, excludeSelf = false) {
             best = img;
         }
     }
-    return best ? {theta: best, dist: bestDist} : {theta: Float64Array.from(thetaB), dist: norm2(torusDiff(thetaB, thetaA))};
+    return best
+        ? {theta: best, dist: bestDist}
+        : {theta: Float64Array.from(thetaB), dist: norm2(torusDiff(thetaB, thetaA))};
 }
 
 /**
@@ -98,7 +100,10 @@ export function ciNeb(thetaA, thetaB, pairs, n, opts = {}) {
         const q = new Float64Array(n);
         const env = Math.sin(Math.PI * frac);
         for (let i = 0; i < n; i++) {
-            const j = jitter > 0 && m > 0 && m < M - 1 ? jitter * env * Math.sin(1.7 * (i + 1) + 0.9 * m) : 0;
+            const j =
+                jitter > 0 && m > 0 && m < M - 1
+                    ? jitter * env * Math.sin(1.7 * (i + 1) + 0.9 * m)
+                    : 0;
             if (midpoint) {
                 if (m <= midIdx) {
                     const f1 = m / midIdx;
