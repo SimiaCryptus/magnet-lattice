@@ -1,0 +1,20 @@
+1
+00:00:02,723 --> 00:00:11,638
+Put four magnets in a straight horizontal line and run Sweep in Analyze mode. Every random start collapses into one ferromagnetic head-to-tail chain.
+
+2
+00:00:12,373 --> 00:00:20,143
+Now rearrange those same four magnets into a two-by-two square, all pointing right, and click Relax followed by Compute modes.
+
+3
+00:00:20,844 --> 00:00:31,834
+Look at the bright red bar below the midline in the eigen-spectrum. Perfect mirror symmetry trapped gradient descent on an unstable saddle point—animating Mode zero shows how it wants to fold.
+
+4
+00:00:32,546 --> 00:00:43,166
+Stop the animation and run Sweep with random starts to break symmetry. Immediately all four magnets lock into a closed flux-loop microvortex, and every spectrum bar turns green.
+
+5
+00:00:43,871 --> 00:00:49,426
+Explore all four resonant modes and coupling lines yourself in Experiments 2 and 3.
+

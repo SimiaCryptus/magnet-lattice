@@ -1,0 +1,20 @@
+1
+00:00:02,537 --> 00:00:11,257
+What happens if we remove just the single center magnet from our three-by-three square? Fewer magnets might sound simpler—let's run Sweep and see.
+
+2
+00:00:11,966 --> 00:00:24,136
+Instead of getting simpler, the landscape doubles from two states to four! State one is an ultra-stiff closed flux loop—the stiffest equilibrium in our entire study—yet it wins less than a third of random starts.
+
+3
+00:00:24,866 --> 00:00:34,426
+Click State two: it is five-and-a-half times softer and higher in energy, yet its eight-fold symmetry orbit captures nearly half of configuration space!
+
+4
+00:00:35,160 --> 00:00:44,270
+Clicking Basins reveals a rich four-node transition web, with amber low-barrier arrows cascading from higher-energy states three and four down toward the vortex.
+
+5
+00:00:45,013 --> 00:00:49,608
+Compare a center vacancy against a corner vacancy in Experiment 5.
+

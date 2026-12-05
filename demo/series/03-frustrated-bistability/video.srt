@@ -1,0 +1,20 @@
+1
+00:00:02,518 --> 00:00:12,623
+Expand the grid to a three-by-three square of nine magnets and run Sweep. Adding a center magnet frustrates the flux loop, splitting the landscape into two competing stable states.
+
+2
+00:00:13,352 --> 00:00:23,222
+State one, the striped ground state, captures about two-thirds of random starts—yet look at its eigen-spectrum: Mode zero is razor-soft at omega zero point one five.
+
+3
+00:00:23,948 --> 00:00:33,528
+Now click State two, the swirling metastable vortex. Its softest mode is four times stiffer in curvature, yet it captures only about a third of random starts.
+
+4
+00:00:34,228 --> 00:00:42,863
+Running Basins maps the transition graph connecting both valleys—proving that local linear stiffness does not determine global basin stability.
+
+5
+00:00:44,878 --> 00:00:48,703
+Try kicking State two across the barrier by hand in Experiment 4.
+
