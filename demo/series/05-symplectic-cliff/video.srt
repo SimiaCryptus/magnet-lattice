@@ -1,16 +1,16 @@
 1
-00:00:02,585 --> 00:00:16,265
+00:00:02,515 --> 00:00:16,195
 Every explicit integrator has a speed limit. On a two-by-two square in Simulate mode, let's crank Coupling k to ten, drop Inertia I to zero point one, and raise Timestep h to zero point zero eight.
 
 2
-00:00:16,943 --> 00:00:28,543
+00:00:16,896 --> 00:00:28,496
 With Störmer–Verlet selected, press Play. Because h times omega max exceeds two, discrete energy explodes into the thousands and the magnets spin into a numerical blur!
 
 3
-00:00:29,223 --> 00:00:36,823
+00:00:29,194 --> 00:00:36,794
 Now click Reset to restore the exact same starting angles, switch Integrator to Variational Newton, and press Play again.
 
 4
-00:00:37,527 --> 00:00:48,807
+00:00:37,540 --> 00:00:48,820
 Because the implicit-midpoint variational method is A-stable, it sails right past Verlet's stability cliff with zero Newton failures. Try finding the exact cliff yourself in Experiment 6!
 

@@ -7,6 +7,7 @@
     "readme": "README.md",
     "order": 5,
     "section": "featured",
-    "video": "/videos/demo_magnets.mp4",
+    "demo": "demo/series/index.html",
+    "video": "demo/demo.mp4",
     "icon": "ML"
 }

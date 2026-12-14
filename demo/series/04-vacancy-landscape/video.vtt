@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:02.569 --> 00:00:11.529
+00:00:02.519 --> 00:00:11.479
 What happens if we remove just the single center magnet from our three-by-three square? Fewer magnets might sound simpler—let's run Sweep and see.
 
 2
-00:00:12.226 --> 00:00:26.306
+00:00:12.213 --> 00:00:26.293
 Instead of getting simpler, the landscape doubles from two states to four! State one is an ultra-stiff closed flux loop—the stiffest equilibrium in our entire study—yet it wins less than a third of random starts.
 
 3
-00:00:27.012 --> 00:00:36.852
+00:00:27.004 --> 00:00:36.844
 Click State two: it is five-and-a-half times softer and higher in energy, yet its eight-fold symmetry orbit captures nearly half of configuration space!
 
 4
-00:00:37.537 --> 00:00:47.937
+00:00:37.556 --> 00:00:47.956
 Clicking Basins reveals a rich four-node transition web, with amber low-barrier arrows cascading from higher-energy states three and four down toward the vortex.
 
 5
-00:00:48.657 --> 00:00:53.217
+00:00:48.692 --> 00:00:53.252
 Compare a center vacancy against a corner vacancy in Experiment 5.
 

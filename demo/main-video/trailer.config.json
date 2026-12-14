@@ -1,0 +1,75 @@
+{
+  "projectName": "Magnet Lattice",
+  "tagline": "Explore the dynamics of re-rotating magnets and their emergent behaviors.",
+  "repoUrl": "math.cognotik.com/experiments/magnet-lattice/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0e1016",
+    "surface": "#161922",
+    "brand": "#4fd1a5",
+    "accent": "#5e9cff",
+    "text": "#e3e7f0",
+    "textMuted": "#8d95a9"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Math",
+    "title": "Magnet Lattice",
+    "subtitle": "Explore the dynamics of re-rotating magnets and their emergent behaviors.",
+    "badges": ["2D Dipole Physics", "Eigen-Spectrum", "Variational Integrator"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Explore Magnet Lattice",
+    "subtitle": "Interactive dipole lab — run experiments live in your browser.",
+    "url": "math.cognotik.com/experiments/magnet-lattice/",
+    "cta": "Launch Lab"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 20,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2,
+    "vttPadBeforeSec": 0.25,
+    "vttPadAfterSec": 0.25
+  },
+  "clips": [
+    {
+      "slug": "01-dimer-and-conservation",
+      "label": "Two Magnets & Conservation",
+      "vttCues": [1, 2],
+      "hasAudio": true
+    },
+    {
+      "slug": "02-saddle-and-vortex",
+      "label": "Saddle Points & Microvortex",
+      "vttCues": [4],
+      "hasAudio": true
+    },
+    {
+      "slug": "03-frustrated-bistability",
+      "label": "3×3 Frustrated Bistability",
+      "vttCues": [1],
+      "hasAudio": true
+    },
+    {
+      "slug": "04-vacancy-landscape",
+      "label": "The Vacancy Landscape",
+      "vttCues": [4],
+      "hasAudio": true
+    },
+    {
+      "slug": "05-symplectic-cliff",
+      "label": "Verlet vs. Variational Newton",
+      "vttCues": [4],
+      "hasAudio": true
+    }
+  ]
+}
