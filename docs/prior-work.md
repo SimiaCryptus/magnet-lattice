@@ -11,59 +11,59 @@ The **Magnet Lattice** lab sits at the intersection of four well-developed resea
 ### 2.1 Classical Dipolar Lattices & Frustration
 
 - **Luttinger & Tisza (1946)**, _"Theory of Dipole Interaction in Crystals"_, _Physical Review_ **70**, 954–1000 (Erratum: _Phys. Rev._ **72**, 257).
-    - _Core result:_ Introduced the Luttinger–Tisza method, casting the classical dipolar energy of infinite Bravais lattices as a quadratic form over "basic arrays" to solve for ground states on simple cubic, bcc, and fcc lattices.
-    - _Connection to this lab:_ Establishes the classical dipole–dipole Hamiltonian $U = \sum_{i<j} r_{ij}^{-3}[\boldsymbol{\mu}_i\cdot\boldsymbol{\mu}_j - 3(\boldsymbol{\mu}_i\cdot\hat{\mathbf{n}}_{ij})(\boldsymbol{\mu}_j\cdot\hat{\mathbf{n}}_{ij})]$ implemented in `src/model/physics.js`, while leaving open finite-cluster boundary effects and excited metastable basins.
+  - _Core result:_ Introduced the Luttinger–Tisza method, casting the classical dipolar energy of infinite Bravais lattices as a quadratic form over "basic arrays" to solve for ground states on simple cubic, bcc, and fcc lattices.
+  - _Connection to this lab:_ Establishes the classical dipole–dipole Hamiltonian $U = \sum_{i<j} r_{ij}^{-3}[\boldsymbol{\mu}_i\cdot\boldsymbol{\mu}_j - 3(\boldsymbol{\mu}_i\cdot\hat{\mathbf{n}}_{ij})(\boldsymbol{\mu}_j\cdot\hat{\mathbf{n}}_{ij})]$ implemented in `src/model/physics.js`, while leaving open finite-cluster boundary effects and excited metastable basins.
 
 - **Belobrov, Gekht & Ignatchenko (1983)**, _"Ground state in systems with dipole interaction"_, _Sov. Phys. JETP_ **57**(3), 636–642 (_Zh. Eksp. Teor. Fiz._ **84**, 1097–1108).
-    - _Core result:_ Proved that classical dipoles on regular lattices possess a continuously degenerate four-sublattice ground-state manifold (supporting microvortex structures) and analyzed how finite cluster boundaries lift or reshape these degeneracies.
-    - _Connection to this lab:_ Explains why small square clusters in `magnet-lattice` (such as $2\times 2$ and $4\times 4$ arrays) exhibit vortex states (detected via `circulation` in `describeState()`), near-zero soft Hessian modes (`soft: lambdaMin < 1e-6`), and sensitivity to open boundary geometry.
+  - _Core result:_ Proved that classical dipoles on regular lattices possess a continuously degenerate four-sublattice ground-state manifold (supporting microvortex structures) and analyzed how finite cluster boundaries lift or reshape these degeneracies.
+  - _Connection to this lab:_ Explains why small square clusters in `magnet-lattice` (such as $2\times 2$ and $4\times 4$ arrays) exhibit vortex states (detected via `circulation` in `describeState()`), near-zero soft Hessian modes (`soft: lambdaMin < 1e-6`), and sensitivity to open boundary geometry.
 
 - **Prakash & Henley (1990)**, _"Ordering due to disorder in dipolar magnets on two-dimensional lattices"_, _Physical Review B_ **42**(10), 6574–6585, DOI: `10.1103/PhysRevB.42.6574`.
-    - _Core result:_ Analyzed 2D planar dipolar magnets on square and honeycomb lattices, demonstrating continuous accidental ground-state degeneracy (the Belobrov–Gekht–Ignatchenko microvortex manifold on the square lattice) and showing how thermal/quantum fluctuations or dilution lift the degeneracy via "order by disorder."
-    - _Connection to this lab:_ Directly governs the $N \to \infty$ square-lattice limit of `magnet-lattice`. In finite open clusters, boundary terms break the continuous $O(2)$-like sublattice degeneracy into discrete minima separated by low-curvature valleys, which `MinimaSweep` and `BasinAnalysis` can directly quantify.
+  - _Core result:_ Analyzed 2D planar dipolar magnets on square and honeycomb lattices, demonstrating continuous accidental ground-state degeneracy (the Belobrov–Gekht–Ignatchenko microvortex manifold on the square lattice) and showing how thermal/quantum fluctuations or dilution lift the degeneracy via "order by disorder."
+  - _Connection to this lab:_ Directly governs the $N \to \infty$ square-lattice limit of `magnet-lattice`. In finite open clusters, boundary terms break the continuous $O(2)$-like sublattice degeneracy into discrete minima separated by low-curvature valleys, which `MinimaSweep` and `BasinAnalysis` can directly quantify.
 
 - **De'Bell, MacIsaac & Whitehead (2000)**, _"Dipolar effects in magnetic thin films and quasi-two-dimensional systems"_, _Reviews of Modern Physics_ **72**(1), 225–257, DOI: `10.1103/RevModPhys.72.225`.
-    - _Core result:_ Comprehensive review of ordering, domain formation, and phase transitions in quasi-2D dipolar systems, detailing how long-range $r^{-3}$ interactions compete with geometry and short-range couplings.
-    - _Connection to this lab:_ Contextualizes the ferromagnetic, checkerboard antiferromagnetic, striped, and vortex states automatically tagged by `describeState()` in `src/model/analysis.js`.
+  - _Core result:_ Comprehensive review of ordering, domain formation, and phase transitions in quasi-2D dipolar systems, detailing how long-range $r^{-3}$ interactions compete with geometry and short-range couplings.
+  - _Connection to this lab:_ Contextualizes the ferromagnetic, checkerboard antiferromagnetic, striped, and vortex states automatically tagged by `describeState()` in `src/model/analysis.js`.
 
 ### 2.2 Geometric Integration & Variational Mechanics
 
 - **Marsden & West (2001)**, _"Discrete mechanics and variational integrators"_, _Acta Numerica_ **10**, 357–514, DOI: `10.1017/S096249290100006X`.
-    - _Core result:_ Unified framework for deriving symplectic integrators from a discrete Lagrangian $L_d(q_k, q_{k+1})$ via discrete Hamilton's principle, including discrete Lagrange–d'Alembert forcing $F_d^\pm$ for dissipative systems.
-    - _Connection to this lab:_ `variationalStep()` in `src/model/integrator.js` is a direct implementation of the midpoint discrete Lagrangian with Lagrange–d'Alembert viscous damping forces $F_d^\pm = -\frac{\gamma}{2}(q_{k+1} - q_k)$.
+  - _Core result:_ Unified framework for deriving symplectic integrators from a discrete Lagrangian $L_d(q_k, q_{k+1})$ via discrete Hamilton's principle, including discrete Lagrange–d'Alembert forcing $F_d^\pm$ for dissipative systems.
+  - _Connection to this lab:_ `variationalStep()` in `src/model/integrator.js` is a direct implementation of the midpoint discrete Lagrangian with Lagrange–d'Alembert viscous damping forces $F_d^\pm = -\frac{\gamma}{2}(q_{k+1} - q_k)$.
 
 - **Hairer, Lubich & Wanner (2006)**, _Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations_ (2nd ed.), Springer, ISBN `978-3-540-30666-5`.
-    - _Core result:_ Rigorous backward error analysis showing that symplectic integrators (including Störmer–Verlet and implicit midpoint) preserve a modified Hamiltonian $\tilde{H} = H + \mathcal{O}(h^2)$ over exponentially long times, yielding bounded non-secular energy error.
-    - _Connection to this lab:_ Explains the $\mathcal{O}(h^2)$ non-secular energy oscillation tested in `test/integrator.test.js` and corrects the informal claim in `idea.md` §3.1 about machine-precision energy conservation.
+  - _Core result:_ Rigorous backward error analysis showing that symplectic integrators (including Störmer–Verlet and implicit midpoint) preserve a modified Hamiltonian $\tilde{H} = H + \mathcal{O}(h^2)$ over exponentially long times, yielding bounded non-secular energy error.
+  - _Connection to this lab:_ Explains the $\mathcal{O}(h^2)$ non-secular energy oscillation tested in `test/integrator.test.js` and corrects the informal claim in `idea.md` §3.1 about machine-precision energy conservation.
 
 ### 2.3 Potential Energy Landscapes, Saddle Searches & Basin Stability
 
 - **Becker & Karplus (1997)**, _"The topology of multidimensional potential energy surfaces: Theory and application to peptide structure and kinetics"_, _Journal of Chemical Physics_ **106**, 1495–1517, DOI: `10.1063/1.473299`, and **Wales (2003)**, _Energy Landscapes: Applications to Clusters, Biomolecules and Glasses_, Cambridge University Press, ISBN `978-0-521-81415-7`.
-    - _Core result:_ Established basin-to-basin kinetics, disconnectivity graphs, and symmetry-reduced stationary-point catalogues as the standard representation of high-dimensional energy landscapes.
-    - _Connection to this lab:_ `MinimaSweep` and `transitionGraph()` (`src/model/analysis.js`, `src/ui/graph.js`) build a lightweight browser-native analogue of a PEL database and transition network.
+  - _Core result:_ Established basin-to-basin kinetics, disconnectivity graphs, and symmetry-reduced stationary-point catalogues as the standard representation of high-dimensional energy landscapes.
+  - _Connection to this lab:_ `MinimaSweep` and `transitionGraph()` (`src/model/analysis.js`, `src/ui/graph.js`) build a lightweight browser-native analogue of a PEL database and transition network.
 
 - **Henkelman, Uberuaga & Jónsson (2000)**, _"A climbing image nudged elastic band method for finding saddle points and minimum energy paths"_, _Journal of Chemical Physics_ **113**(22), 9901–9904, DOI: `10.1063/1.1329672`.
-    - _Core result:_ Introduced CI-NEB to converge a chain of states rigorously onto the exact index-1 saddle point (transition state) and minimum energy path (MEP) between two minima.
-    - _Connection to this lab:_ Highlights the exact methodological gap noted in `notes.md`: `BasinAnalysis._barrier()` currently measures only the straight-ray energy maximum (an upper bound on the MEP barrier) rather than a true CI-NEB or dimer saddle height.
+  - _Core result:_ Introduced CI-NEB to converge a chain of states rigorously onto the exact index-1 saddle point (transition state) and minimum energy path (MEP) between two minima.
+  - _Connection to this lab:_ Highlights the exact methodological gap noted in `notes.md`: `BasinAnalysis._barrier()` currently measures only the straight-ray energy maximum (an upper bound on the MEP barrier) rather than a true CI-NEB or dimer saddle height.
 
 ---
 
 ## 3. Closely Related Models & Recent Work
 
 - **Nisoli, Moessner & Schiffer (2013)**, _"Colloquium: Artificial spin ice: Designing and imaging magnetic frustration"_, _Reviews of Modern Physics_ **85**, 1473–1490, DOI: `10.1103/RevModPhys.85.1473` (arXiv:1306.0825).
-    - _Overlap & difference:_ Artificial spin ice (ASI) studies lithographic 2D arrays of elongated single-domain nanomagnets coupled by dipole–dipole interactions. Whereas ASI elements are typically Ising-like (binary $\theta_i \in \{\alpha_i, \alpha_i + \pi\}$ with high shape-anisotropy barriers), `magnet-lattice` models isotropic planar rotors ($\theta_i \in S^1$) with continuous inertial dynamics $I\ddot{\theta}_i = \tau_i - \gamma\dot{\theta}_i$.
+  - _Overlap & difference:_ Artificial spin ice (ASI) studies lithographic 2D arrays of elongated single-domain nanomagnets coupled by dipole–dipole interactions. Whereas ASI elements are typically Ising-like (binary $\theta_i \in \{\alpha_i, \alpha_i + \pi\}$ with high shape-anisotropy barriers), `magnet-lattice` models isotropic planar rotors ($\theta_i \in S^1$) with continuous inertial dynamics $I\ddot{\theta}_i = \tau_i - \gamma\dot{\theta}_i$.
 
 - **Schönke, Schneider & Rehberg (2015)**, _"Infinite geometric frustration in a cubic dipole cluster"_, _Physical Review B_ **91**, 020410, DOI: `10.1103/PhysRevB.91.020410`.
-    - _Overlap & difference:_ Investigated equilibrium orientations of finite clusters of freely rotating macroscopic magnetic spheres/dipoles, finding continuous ground-state manifolds in 3D cubic clusters. `magnet-lattice` restricts dipoles to 2D coplanar rotations on arbitrary planar geometries, enabling systematic exploration of how cluster shape and defects create or destroy soft modes and multistable basins.
+  - _Overlap & difference:_ Investigated equilibrium orientations of finite clusters of freely rotating macroscopic magnetic spheres/dipoles, finding continuous ground-state manifolds in 3D cubic clusters. `magnet-lattice` restricts dipoles to 2D coplanar rotations on arbitrary planar geometries, enabling systematic exploration of how cluster shape and defects create or destroy soft modes and multistable basins.
 
 - **Molerón, Chong, Martínez, Porter, Kevrekidis & Daraio (2019)**, _"Nonlinear excitations in magnetic lattices with long-range interactions"_, _New Journal of Physics_ **21**, 063032.
-    - _Overlap & difference:_ Demonstrated experimentally and numerically that long-range $r^{-3}$ dipole coupling in 1D repelling-magnet chains induces exponential-to-algebraic crossovers in discrete breather tails. `magnet-lattice` studies rotational rather than translational DOFs in 2D, offering a complementary platform for rotational nonlinear modes and breathers.
+  - _Overlap & difference:_ Demonstrated experimentally and numerically that long-range $r^{-3}$ dipole coupling in 1D repelling-magnet chains induces exponential-to-algebraic crossovers in discrete breather tails. `magnet-lattice` studies rotational rather than translational DOFs in 2D, offering a complementary platform for rotational nonlinear modes and breathers.
 
 - **Menck, Heitzig, Marwan & Kurths (2013)**, _"How basin stability complements the linear-stability paradigm"_, _Nature Physics_ **9**(2), 89–92, DOI: `10.1038/nphys2516`.
-    - _Overlap & difference:_ Defined _basin stability_ as the fraction of random perturbations returning to an attractor, demonstrating that local eigenvalues ($\lambda_{\min}$) frequently fail to predict global resilience to finite shocks. `magnet-lattice` directly implements this paradigm via `basinFraction()` alongside linear normal-mode analysis (`analyze()`) and directional escape-radius bisection (`BasinAnalysis`).
+  - _Overlap & difference:_ Defined _basin stability_ as the fraction of random perturbations returning to an attractor, demonstrating that local eigenvalues ($\lambda_{\min}$) frequently fail to predict global resilience to finite shocks. `magnet-lattice` directly implements this paradigm via `basinFraction()` alongside linear normal-mode analysis (`analyze()`) and directional escape-radius bisection (`BasinAnalysis`).
 
 - **Asenjo, Paillusson & Frenkel (2014)**, _"Numerical Calculation of Granular Entropy"_, _Physical Review Letters_ **112**, 098002 (arXiv:1312.0907).
-    - _Overlap & difference:_ Computed absolute basin hyper-volumes in high-dimensional configuration spaces via Monte Carlo integration to evaluate configurational entropy. `magnet-lattice`'s `ballVolumeFraction()` provides a fast star-shaped radial approximation $V_N(1)\langle \delta^N\rangle/(2\pi)^N$ independent of random-start hit counts, creating a direct opportunity to test when star-shaped volume estimates agree with or diverge from unbiased Monte Carlo shares.
+  - _Overlap & difference:_ Computed absolute basin hyper-volumes in high-dimensional configuration spaces via Monte Carlo integration to evaluate configurational entropy. `magnet-lattice`'s `ballVolumeFraction()` provides a fast star-shaped radial approximation $V_N(1)\langle \delta^N\rangle/(2\pi)^N$ independent of random-start hit counts, creating a direct opportunity to test when star-shaped volume estimates agree with or diverge from unbiased Monte Carlo shares.
 
 ---
 

@@ -51,9 +51,9 @@ All five suites are designed to execute via the Node.js CLI specified in [cli-pl
 
 - **Goal:** Establish numerical credibility against analytical benchmarks and verify Node.js/Playwright parity.
 - **Experiments:**
-    - 2-magnet dimer (`rect:2x1`): verify ground state $U = -2$, Hessian $[[2,1],[1,2]]$, normal modes $\omega = 1, \sqrt{3}$, mode escape radii $\delta = \pi/\sqrt{2}$, and barriers $\Delta U = 1, 3$.
-    - $2\times 2$ square (`square:2`): verify microvortex ground state and $D_4 \times \mathbb{Z}_2$ orbit counts.
-    - Symplectic integration convergence: `verlet` vs. `variational` across $h \in \{0.04, 0.02, 0.01, 0.005\}$ for $T = 200$ time units, confirming $\mathcal{O}(h^2)$ energy-error scaling and non-secular bounds.
+  - 2-magnet dimer (`rect:2x1`): verify ground state $U = -2$, Hessian $[[2,1],[1,2]]$, normal modes $\omega = 1, \sqrt{3}$, mode escape radii $\delta = \pi/\sqrt{2}$, and barriers $\Delta U = 1, 3$.
+  - $2\times 2$ square (`square:2`): verify microvortex ground state and $D_4 \times \mathbb{Z}_2$ orbit counts.
+  - Symplectic integration convergence: `verlet` vs. `variational` across $h \in \{0.04, 0.02, 0.01, 0.005\}$ for $T = 200$ time units, confirming $\mathcal{O}(h^2)$ energy-error scaling and non-secular bounds.
 - **CLI command:** `node tools/cli.mjs verify` and `sweep` over $h$.
 - **Budget:** $< 1$ minute on 4 CPU cores.
 
@@ -61,10 +61,10 @@ All five suites are designed to execute via the Node.js CLI specified in [cli-pl
 
 - **Goal:** Map stationary-point multiplicity $|\mathcal{C}|$, saddle fraction, order parameters ($M_{\text{net}}, \Gamma, M_{\text{stag}}$), $\lambda_{\min}$, and basin shares across lattice topologies.
 - **Independent variables:**
-    - Square clusters `square:L` for $L \in \{2, 3, 4, 5\}$ ($N \in \{4, 9, 16, 25\}$).
-    - Aspect-ratio rectangles `rect:WxH` with $W \times H \in \{4\times 1, 6\times 1, 4\times 2, 6\times 2, 5\times 3\}$ (probing the ferromagnetic-chain to 2D-vortex crossover).
-    - Circular rings `ring:N` for $N \in \{3, 4, 5, 6, 8\}$ (odd vs. even geometric frustration).
-    - Single-vacancy defects in `square:4` (removing corner, edge, or interior magnet).
+  - Square clusters `square:L` for $L \in \{2, 3, 4, 5\}$ ($N \in \{4, 9, 16, 25\}$).
+  - Aspect-ratio rectangles `rect:WxH` with $W \times H \in \{4\times 1, 6\times 1, 4\times 2, 6\times 2, 5\times 3\}$ (probing the ferromagnetic-chain to 2D-vortex crossover).
+  - Circular rings `ring:N` for $N \in \{3, 4, 5, 6, 8\}$ (odd vs. even geometric frustration).
+  - Single-vacancy defects in `square:4` (removing corner, edge, or interior magnet).
 - **Fixed controls:** $k = m = I = 1.0$, `starts = 2000` (500 for $L = 5$), `randomDirs = 32`, `bisectTol = 2e-3`, `spotChecks = 6`.
 - **Seeds:** 5 independent seeds per geometry.
 - **Dependent metrics:** $|\mathcal{C}|$, $\lambda_{\min}$, $\hat{p} \pm \text{SE}$, $\delta_{\text{single}}^{\min}$, $\delta_{\text{mode}}^{\min}$, $M_{\text{net}}$, $\Gamma$, $M_{\text{stag}}$.
