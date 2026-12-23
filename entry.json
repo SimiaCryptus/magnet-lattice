@@ -5,6 +5,8 @@
     "category": "lab",
     "href": "index.html",
     "readme": "README.md",
+    "background": "docs/education/01-background.md",
+    "paper": "docs/paper.md",
     "order": 5,
     "section": "featured",
     "demo": "demo/series/index.html",

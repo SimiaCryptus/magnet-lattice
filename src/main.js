@@ -21,6 +21,7 @@ import {exportJSON, importJSON, validate} from './io/serialize.js';
 import {SceneRenderer} from './ui/canvas.js';
 import {renderHeatmap, renderSpectrum, heatmapCellAt, spectrumIndexAt} from './ui/heatmap.js';
 import {renderTransitionGraph, graphNodeAt} from './ui/graph.js';
+import {createExperimentConfig} from '../../../js/experiment-config.js';
 
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = 'magnet-lattice/v1';
@@ -59,6 +60,8 @@ let basinJob = null; // running BasinAnalysis job
 let graphHover = null; // transition-graph node under the cursor (id, 0, -1 or null)
 let graphLayout = null; // last transition-graph layout (for hit-testing)
 let persistEnabled = true;
+let expConfig = null;
+let sessionRestored = false;
 
 renderer.onResize = () => draw();
 
@@ -88,11 +91,28 @@ function setStatus(msg, err = false) {
     el.className = 'status' + (err ? ' err' : '');
 }
 
+function updateTelemetry() {
+    const el = $('telemetry');
+    if (!el) return;
+    const n = lattice.count;
+    if (mode === 'sim' && state && n > 0) {
+        const E = $('E-val').textContent;
+        el.textContent = `t ${simTime.toFixed(2)} · E ${Number(E).toFixed(3)}`;
+    } else if (mode === 'analysis') {
+        el.textContent = catalog.length
+            ? `${n} magnets · ${catalog.length} states`
+            : `${n} magnet${n === 1 ? '' : 's'} · analyze`;
+    } else {
+        el.textContent = `${n} magnet${n === 1 ? '' : 's'}`;
+    }
+}
+
 function updateCount() {
     $('count').textContent = lattice.count;
     const ext = lattice.extent === null ? '∞' : `±${lattice.extent}`;
     $('grid-info').textContent =
         `${lattice.pitch}px · ${ext} · snap ${lattice.snap ? 'on' : 'off'}`;
+    updateTelemetry();
 }
 
 function hitRadius() {
@@ -112,15 +132,21 @@ function updateCursor() {
     canvas.style.cursor = c;
 }
 
+function setPlayLabel(isRunning) {
+    $('play').innerHTML = isRunning
+        ? '⏸ <span class="exp-hide-mobile">Pause</span>'
+        : '▶ <span class="exp-hide-mobile">Play</span>';
+}
+
 function stopPlay() {
     running = false;
-    $('play').textContent = '▶ Play';
+    setPlayLabel(false);
 }
 
 function togglePlay() {
-    if (mode !== 'sim') return;
+    if (mode !== 'sim') setMode('sim');
     running = !running;
-    $('play').textContent = running ? '⏸ Pause' : '▶ Play';
+    setPlayLabel(running);
 }
 
 function invalidateModes(silent = false) {
@@ -172,6 +198,7 @@ function persist() {
 function persistSoon(delay = 250) {
     if (persistTimer) clearTimeout(persistTimer);
     persistTimer = setTimeout(persist, delay);
+    if (expConfig) expConfig.notifyChange();
 }
 
 function restore() {
@@ -222,20 +249,27 @@ document.querySelectorAll('.mode-tabs button').forEach((btn) => {
     btn.addEventListener('click', () => setMode(btn.dataset.mode));
 });
 
+document.querySelectorAll('.exp-tab[data-mode-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+        const m = tab.dataset.modeTab;
+        if (m && m !== mode) setMode(m);
+    });
+});
+
 function setMode(m) {
     mode = m;
     document
         .querySelectorAll('.mode-tabs button')
         .forEach((b) => b.classList.toggle('active', b.dataset.mode === m));
-    $('panel-draw').style.display = m === 'draw' ? '' : 'none';
-    $('panel-sim').style.display = m === 'sim' ? '' : 'none';
-    $('panel-analysis').style.display = m === 'analysis' ? '' : 'none';
+    window.ExperimentUI?.selectTab(`tab-${m}`);
 
     if (m !== 'analysis') invalidateModes(true);
     if (m === 'sim') initSim();
     else stopPlay();
     updateCursor();
+    updateTelemetry();
     draw();
+    if (expConfig) expConfig.notifyChange();
 }
 
 function initSim() {
@@ -558,6 +592,7 @@ $('integrator').addEventListener('change', () => persistSoon());
 
 $('play').addEventListener('click', togglePlay);
 $('step').addEventListener('click', () => {
+    if (mode !== 'sim') setMode('sim');
     doStep();
     draw();
     updateDiagnostics();
@@ -565,10 +600,22 @@ $('step').addEventListener('click', () => {
 $('reset').addEventListener('click', () => {
     if (savedAngles && savedAngles.length === lattice.count) lattice.setAngles(savedAngles);
     stopPlay();
-    initSim();
+    if (mode === 'sim') initSim();
     draw();
     persistSoon();
 });
+
+const resetDefaultsBtn = $('btn-reset-defaults');
+if (resetDefaultsBtn) {
+    resetDefaultsBtn.addEventListener('click', () => {
+        if (expConfig) {
+            expConfig.resetDefaults({push: true});
+            setStatus('Parameters reset to defaults');
+        }
+    });
+}
+
+document.addEventListener('themechange', () => draw());
 
 function doStep() {
     if (!state || lattice.count === 0 || state.theta.length !== lattice.count) return;
@@ -601,6 +648,7 @@ function updateDiagnostics() {
     $('L-val').textContent = L.toFixed(6);
     const dE = Math.abs(E0) > 1e-12 ? (E - E0) / Math.abs(E0) : E - E0;
     $('dE-val').textContent = dE.toExponential(3);
+    updateTelemetry();
 }
 
 // ---- Analysis controls ------------------------------------------------------
@@ -876,6 +924,7 @@ function renderCatalog() {
     $('basins').textContent = basinJob ? '■ Stop basins' : 'Basins';
     $('basins').disabled = !basinJob && (!catalog.length || !!sweep);
     $('catalog-count').textContent = catalog.length ? String(catalog.length) : '';
+    updateTelemetry();
     if (!catalog.length) {
         list.appendChild(
             el(
@@ -1318,21 +1367,172 @@ function loop() {
     requestAnimationFrame(loop);
 }
 
+// ---- Config-centric schema, URL linkability & favorites --------------------
+const DEFAULT_MAGNETS = [
+    [-1, 0, 0.6],
+    [1, 0, 2.5416],
+];
+
+const CONFIG_SCHEMA = {
+    mode: {type: 'enum', options: ['draw', 'sim', 'analysis'], default: 'draw'},
+    pitch: {type: 'int', min: 8, max: 200, default: 48},
+    extent: {type: 'int', min: 0, max: 256, default: 8, urlKey: 'ext'},
+    snap: {type: 'bool', default: true},
+    k: {type: 'float', min: 0.1, max: 10, precision: 2, default: 1.0},
+    I: {type: 'float', min: 0.1, max: 10, precision: 2, default: 1.0},
+    gamma: {type: 'float', min: 0, max: 2, precision: 2, default: 0.0, urlKey: 'g'},
+    m: {type: 'float', min: 0.01, max: 100, precision: 2, default: 1.0},
+    h: {type: 'float', min: 0.001, max: 0.1, precision: 3, default: 0.02},
+    integrator: {
+        type: 'enum',
+        options: ['verlet', 'variational'],
+        default: 'verlet',
+        urlKey: 'int',
+    },
+    substeps: {type: 'int', min: 1, max: 64, default: 4, urlKey: 'sub'},
+    showLabels: {type: 'bool', default: true, urlKey: 'lbl'},
+    showCoupling: {type: 'bool', default: true, urlKey: 'cpl'},
+    magnets: {
+        type: 'json',
+        default: DEFAULT_MAGNETS,
+        urlKey: 'mag',
+        structural: true,
+    },
+    camera: {
+        type: 'json',
+        category: 'camera',
+        default: {ox: 0, oy: 0, zoom: 1},
+    },
+};
+
+const round4 = (v) => Math.round(v * 10000) / 10000;
+
+function readConfigState() {
+    const useSaved = mode === 'sim' && savedAngles && savedAngles.length === lattice.count;
+    const magnets = lattice.magnets.map((mg, i) => [
+        round4(mg.cell[0]),
+        round4(mg.cell[1]),
+        round4(useSaved ? savedAngles[i] : mg.theta),
+    ]);
+    return {
+        mode,
+        pitch: lattice.pitch,
+        extent: lattice.extent === null ? 0 : lattice.extent,
+        snap: lattice.snap,
+        k: params.k,
+        I: params.I,
+        gamma: params.gamma,
+        m: params.m,
+        h: +$('h').value,
+        integrator: $('integrator').value,
+        substeps: settings.substeps,
+        showLabels: settings.showLabels,
+        showCoupling: settings.showCoupling,
+        magnets,
+        camera: {
+            ox: Math.round(renderer.offset[0] * 10) / 10,
+            oy: Math.round(renderer.offset[1] * 10) / 10,
+            zoom: Math.round(renderer.zoom * 1000) / 1000,
+        },
+    };
+}
+
+function applyConfigState(s, {structural, initial} = {}) {
+    if (initial && sessionRestored && !window.location.search && !window.location.hash) {
+        return;
+    }
+
+    lattice.pitch = s.pitch;
+    lattice.snap = Boolean(s.snap);
+    const nextExtent = s.extent > 0 ? s.extent : null;
+    if (!structural) {
+        lattice.setExtent(nextExtent);
+    } else {
+        lattice.extent = nextExtent;
+    }
+
+    params.k = s.k;
+    params.I = s.I;
+    params.gamma = s.gamma;
+    params.m = s.m;
+
+    settings.substeps = s.substeps;
+    settings.showLabels = Boolean(s.showLabels);
+    settings.showCoupling = Boolean(s.showCoupling);
+
+    $('h').value = String(s.h);
+    $('h-val').textContent = (+s.h).toFixed(3);
+    $('integrator').value = s.integrator;
+
+    if (structural && Array.isArray(s.magnets)) {
+        lattice.clear();
+        for (const item of s.magnets) {
+            let cell, theta, id;
+            if (Array.isArray(item) && item.length >= 2) {
+                cell = [Number(item[0]), Number(item[1])];
+                theta = Number.isFinite(Number(item[2])) ? Number(item[2]) : 0;
+            } else if (item && Array.isArray(item.cell) && item.cell.length >= 2) {
+                cell = [Number(item.cell[0]), Number(item.cell[1])];
+                theta = Number.isFinite(Number(item.theta)) ? Number(item.theta) : 0;
+                if (Number.isInteger(item.id)) id = item.id;
+            } else {
+                continue;
+            }
+            if (!lattice.canPlace(cell)) {
+                lattice.add(cell, theta, id);
+            }
+        }
+        savedAngles = lattice.angles();
+        hoverIdx = -1;
+    }
+
+    if (s.camera && typeof s.camera === 'object') {
+        if (Number.isFinite(s.camera.ox) && Number.isFinite(s.camera.oy)) {
+            renderer.offset = [s.camera.ox, s.camera.oy];
+        }
+        if (Number.isFinite(s.camera.zoom)) {
+            renderer.zoom = Math.min(renderer.maxZoom, Math.max(renderer.minZoom, s.camera.zoom));
+        }
+    }
+
+    E0 = null;
+    invalidateModes(true);
+    syncUI();
+    updateCount();
+
+    if (s.mode && s.mode !== mode) {
+        setMode(s.mode);
+    } else if (mode === 'sim') {
+        if (structural || !state || state.theta.length !== lattice.count) {
+            stopPlay();
+            initSim();
+        } else {
+            updateDiagnostics();
+        }
+    }
+
+    updateCursor();
+    renderCatalog();
+    draw();
+    if (!initial) persistSoon();
+}
+
 // ---- Init -------------------------------------------------------------------
 function init() {
-    const restored = restore();
-    if (!restored) {
+    const hasUrlParams = Boolean(window.location.search || window.location.hash);
+    sessionRestored = !hasUrlParams && restore();
+    if (!sessionRestored) {
         // Two magnets slightly perturbed from the head-to-tail equilibrium so
         // that dynamics are visible immediately in Simulate mode.
         lattice.add([-1, 0], 0.6);
-        lattice.add([1, 0], Math.PI - 0.6);
+        lattice.add([1, 0], 2.5416);
     }
     syncUI();
     updateCount();
     updateCursor();
     renderCatalog();
     draw();
-    if (restored) setStatus('Restored previous session');
+    if (sessionRestored) setStatus('Restored previous session');
 }
 
 // Debug handle: window.__ml.state / params / lattice / renderer
@@ -1381,4 +1581,37 @@ window.__ml = {
 };
 
 init();
+
+expConfig = createExperimentConfig({
+    slug: 'magnet-lattice',
+    version: 1,
+    schema: CONFIG_SCHEMA,
+    getState: readConfigState,
+    applyState: applyConfigState,
+    isRunning: () => running,
+    onVisibilityPause: () => stopPlay(),
+    onVisibilityResume: () => {
+        if (mode === 'sim') {
+            running = true;
+            setPlayLabel(true);
+        }
+    },
+    onLaunchFlags: ({autoplay, warmup}) => {
+        if (warmup > 0) {
+            if (mode !== 'sim') setMode('sim');
+            const steps = Math.min(warmup, 5000);
+            for (let i = 0; i < steps; i++) doStep();
+            updateDiagnostics();
+            draw();
+        }
+        if (autoplay === true) {
+            if (mode !== 'sim') setMode('sim');
+            running = true;
+            setPlayLabel(true);
+        } else if (autoplay === false) {
+            stopPlay();
+        }
+    },
+});
+
 loop();
