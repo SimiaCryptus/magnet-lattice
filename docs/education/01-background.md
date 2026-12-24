@@ -1,6 +1,6 @@
 # Magnet Lattice: Background Knowledge & Intuition
 
-> **What this guide covers:** Everything you need to understand what the **Magnet Lattice** lab simulates, how to read its canvas and analysis charts, what the math underneath actually does, and what every slider and button controls—without needing to read the source code first.
+> **What this guide covers:** Everything you need to understand what the **Magnet Lattice** lab simulates, how to read its canvas and analysis charts, what the math underneath actually does, and what every slider and button controls—without needing to read the source code first. Unfamiliar mathematical terms link to the site-wide [Mathematical Glossary](../../../../glossary/index.html).
 
 ---
 
@@ -16,9 +16,9 @@ Suddenly, **not every pair of neighbors can be happy at the same time**:
 
 This simple mechanical toy sits at the crossroads of several rich areas of physics and applied math:
 
-- **Condensed-matter physics & artificial spin ice:** Nanoscale magnetic islands arranged on lattices exhibit frustration, emergent flux loops, and multiple stable memory states.
-- **Classical mechanics & geometric integration:** Because the magnets have rotational inertia and spin without friction when damping $\gamma = 0$, simulating them faithfully requires **symplectic integrators** that keep energy bounded over thousands of oscillations.
-- **Energy landscapes & dynamical systems:** A lattice of $N$ magnets lives in an $N$-dimensional space of angles. Finding all stable patterns, measuring how hard each pattern is to tip over (**basin stability**), and computing its natural vibration shapes (**normal modes**) mirror the exact tools used in protein folding, power-grid resilience, and metamaterial design.
+- **Condensed-matter physics & artificial spin ice:** Nanoscale magnetic islands arranged on lattices exhibit [geometric frustration](../../../../glossary/index.html), emergent flux loops, and multiple stable memory states.
+- **Classical mechanics & geometric integration:** Because the magnets have rotational inertia and spin without friction when damping $\gamma = 0$, simulating them faithfully requires **[symplectic integrators](../../../../glossary/index.html)** that keep energy bounded over thousands of oscillations.
+- **Energy landscapes & dynamical systems:** A lattice of $N$ magnets lives in an $N$-dimensional space of angles. Finding all stable patterns, measuring how hard each pattern is to tip over (**[basin stability](../../../../glossary/index.html)**), and computing its natural vibration shapes (**[normal modes](../../../../glossary/index.html)**) mirror the exact tools used in protein folding, power-grid resilience, and metamaterial design.
 
 ```mermaid
 flowchart LR
@@ -71,7 +71,7 @@ A deep, narrow canyon can have steep walls (high **linear stiffness** $\lambda_{
 - **Magnetic disks:** Dark slate circles with a blue-grey rim. Inside each disk:
   - **Red half with arrowhead:** North pole (direction of $\theta_i$).
   - **Blue half:** South pole (direction of $\theta_i + \pi$).
-  - **Grey ID number** (top-right of each disk): Unique magnet ID (toggled in **⚙ Settings**).
+  - **Grey ID number** (top-right of each disk): Unique magnet ID (toggled in **⚙ Settings → ⚙ Grid & Dipole… → Show magnet ids**).
   - **Light-blue ring:** Magnet currently under the mouse cursor.
   - **Gold ring:** Pair of magnets highlighted when hovering a cell in the **Coupling matrix**.
 - **Coupling lines** (Analyze mode, when **Show coupling lines** is checked): Colored lines drawn between disk edges showing entries of the normalized coupling matrix $C_{ij}$ (pairs with $|C_{ij}| < 0.03$ are hidden to avoid clutter):
@@ -80,7 +80,7 @@ A deep, narrow canyon can have steep walls (high **linear stiffness** $\lambda_{
   - **Line thickness & opacity:** Proportional to coupling strength $|C_{ij}|$.
 - **Normal-mode wedges** (Analyze mode, after **Compute modes**): Colored arc segments drawn outside each disk showing the selected eigenvector component $v_{k,i}$—**green** for positive twist ($v_{k,i} \ge 0$), **red** for negative twist ($v_{k,i} < 0$), with arc length proportional to amplitude.
 
-### Simulate Mode Diagnostics (`#panel-sim`)
+### Simulate Mode Diagnostics (`⚙ Settings → Simulate → Diagnostics`)
 
 | Readout | Meaning | What to Watch For |
 | :--- | :--- | :--- |
@@ -91,14 +91,14 @@ A deep, narrow canyon can have steep walls (high **linear stiffness** $\lambda_{
 | **`L`** | Total spin angular momentum $I\sum \dot{\theta}_i$ | **Not conserved** even at $\gamma = 0$, because fixed pegs push back on the substrate |
 | **`ΔE/E₀`** | Relative energy drift $(E - E_0)/\lvert E_0 \rvert$ | Tiny bounded oscillation ($\sim 10^{-4}$–$10^{-3}$) when $\gamma = 0$; blows up if `h` is too large |
 
-### Analyze Mode Charts (`#panel-analysis`)
+### Analyze Mode Charts (`⚙ Settings → Analyze`)
 
-- **Stable states catalog (`#catalog`):** Lists every symmetry-unique stationary point discovered by **Sweep**, sorted from lowest energy (`#1`, the ground state) upward. Clicking an entry loads it onto the canvas.
-- **Transitions graph (`#graph`):** Maps how basins connect when you push a stable state past its tipping point:
+- **Stable states catalog (`Stable states` section):** Lists every symmetry-unique stationary point discovered by **Sweep**, sorted from lowest energy (`#1`, the ground state) upward. Clicking an entry loads it onto the canvas.
+- **Transitions graph (`Transitions & Basins` section):** Maps how basins connect when you push a stable state past its tipping point:
   - **Nodes:** Vertical position = energy (lowest at bottom, highest at top). Larger radius = larger Monte Carlo basin share. Dashed virtual nodes (`new`, `saddle`) collect escapes into uncatalogued minima or saddles.
   - **Curved arrows:** Width $\propto$ number of escaping rays landing on that target. Color encodes the straight-ray energy climb $\Delta U$ (**amber** = low barrier / easy flip; **violet** = high barrier / hard flip). Self-loops mean a push flipped the state into a symmetry-equivalent copy of itself (such as inverting all poles).
-- **Coupling matrix (`#heatmap`):** An $N \times N$ diverging heatmap (**blue** = negative $C_{ij}$, **white** = zero, **red** = positive $C_{ij}$). Hovering a cell lights up its row/column and highlights that exact magnet pair in gold on the canvas.
-- **Eigen-spectrum (`#spectrum`):** Vertical bars showing the signed normal-mode frequencies $\omega_k$ sorted from softest (left) to stiffest (right). **Green bars** above the midline are stable oscillatory modes ($\omega_k \ge 0$); **red bars** below the midline are unstable directions ($\omega_k < 0$, meaning the state is a saddle or hilltop, not a minimum).
+- **Coupling matrix (`Normal Modes` section):** An $N \times N$ diverging heatmap (**blue** = negative $C_{ij}$, **white** = zero, **red** = positive $C_{ij}$). Hovering a cell lights up its row/column and highlights that exact magnet pair in gold on the canvas.
+- **Eigen-spectrum (`Normal Modes` section):** Vertical bars showing the signed normal-mode frequencies $\omega_k$ sorted from softest (left) to stiffest (right). **Green bars** above the midline are stable oscillatory modes ($\omega_k \ge 0$); **red bars** below the midline are unstable directions ($\omega_k < 0$, meaning the state is a saddle or hilltop, not a minimum).
 
 ---
 
@@ -164,41 +164,45 @@ Because every eigenvalue of a stable minimum must be positive ($\lambda_k > 0$),
 
 ## 5. Control Panel Decoded
 
-### Global & Draw Mode Controls
+The interface uses a full-viewport canvas with a minimal floating **HUD bar** at the top (**Draw / Simulate / Analyze** mode buttons, **▶ Play / ⏸ Pause**, **⏭ Step**, **↺ Reset**, live magnet telemetry, and **⚙ Settings**). Clicking **⚙ Settings** (or pressing `S` or `,`) opens a floating (or right-dockable via `◧`) settings popup with a live **Filter settings…** search box and five tabs: **Draw**, **Simulate**, **Analyze**, **Visuals**, and **About**.
 
-| UI Label | Code Name | Default & Range | What It Does |
+### Floating HUD, Visuals & Draw Tab Controls
+
+| UI Location & Label | Code Name | Default & Range | What It Does |
 | :--- | :--- | :--- | :--- |
-| **Draw / Simulate / Analyze** | `mode` (`draw`, `sim`, `analysis`) | `draw` | Switches between building layouts, running physics dynamics, and mapping equilibria/modes. |
-| **⚙ Settings** | `#config-dialog` | — | Opens grid pitch (`48` px, `8–200`), grid extent (`8`, `0–256`, `0` = unbounded), **Snap placement to grid** (`true`), **Dipole strength m** (`1.0`, `≥ 0.01`), **Sub-steps per animation frame** (`4`, `1–64`), **Show magnet ids** (`true`), and **Forget saved state & reload**. |
-| **⌖ Reset view** (or `0`) | `renderer.resetView()` | zoom `1`, offset `[0,0]` | Re-centers and resets pan/zoom on the canvas. |
-| **Clear all** | `#clear` | — | Removes all magnets from the lattice. |
-| **Export / Import** (Data JSON) | `#export`, `#import`, `#json` | — | Serializes/loads the complete lattice, parameters, and optional catalog as JSON. |
+| **HUD → Draw / Simulate / Analyze** | `mode` (`draw`, `sim`, `analysis`) | `draw` | Switches between building layouts, running physics dynamics, and mapping equilibria/modes (syncs with the matching tab in **⚙ Settings**). |
+| **HUD → ▶ Play / ⏸ Pause** (`Space`) | `running` | Paused | Starts or pauses real-time integration. |
+| **HUD → ⏭ Step** | `doStep()` | — | Advances the simulation by a single timestep `h`. |
+| **HUD → ↺ Reset** | `initSim()` | — | Restores the initial angles from when you entered Simulate mode and zeros velocities. |
+| **HUD → ⚙ Settings** (`S` / `,`) | `#settings-popup` | Closed | Toggles the centralized settings popup (tabs: **Draw**, **Simulate**, **Analyze**, **Visuals**, **About**). |
+| **⚙ Settings → Draw → Clear all** | `#clear` | — | Removes all magnets from the lattice (**Lattice & Placement** section). |
+| **⚙ Settings → Draw → ★ Favorites** | `#exp-favorites-mount` | — | Saves and reloads favorite lattice configurations. |
+| **⚙ Settings → Draw → Data (JSON)** | `#export`, `#import`, `#json` | — | Serializes/loads the complete lattice, parameters, and optional catalog as JSON (also accessible via footer **{ } JSON ▾** and **🔗 Share ▾**). |
+| **⚙ Settings → Visuals → ⌖ Reset view** (`0`) | `renderer.resetView()` | zoom `1`, offset `[0,0]` | Re-centers and resets pan/zoom on the canvas; **Color Theme** lives below it in the same tab. |
+| **⚙ Settings (footer) → ⚙ Grid & Dipole…** | `#config-dialog` | — | Opens grid pitch (`48` px, `8–200`), grid extent (`8`, `0–256`, `0` = unbounded), **Snap placement to grid** (`true`), **Dipole strength m** (`1.0`, `≥ 0.01`), **Sub-steps per animation frame** (`4`, `1–64`), **Show magnet ids** (`true`), and **Forget saved state & reload**. |
 
-### Simulate Mode Controls (`#panel-sim`)
+### Simulate Tab Controls (`⚙ Settings → Simulate`)
 
 | UI Label | Symbol / Code | Default & Range | What Turning It Up / Down Does |
 | :--- | :--- | :--- | :--- |
-| **▶ Play / ⏸ Pause** (`Space`) | `running` | Paused | Starts or pauses real-time integration. |
-| **Step** | `doStep()` | — | Advances the simulation by a single timestep `h`. |
-| **Reset** | `initSim()` | — | Restores the initial angles from when you entered Simulate mode and zeros velocities. |
 | **Coupling k** | $k$ (`params.k`) | `1.0` (`0.1`–`10`, step `0.1`) | Scales all dipole–dipole forces and energies linearly. Higher `k` = stiffer, faster oscillations. |
 | **Inertia I** | $I$ (`params.I`) | `1.0` (`0.1`–`10`, step `0.1`) | Rotational heaviness of each disk. Higher `I` = slower swings ($\omega \propto 1/\sqrt{I}$) and stronger momentum carry-through. |
 | **Damping γ** | $\gamma$ (`params.gamma`) | `0.00` (`0`–`2`, step `0.01`) | Viscous friction. At `0`, energy is conserved forever; turning it up causes magnets to settle into a local valley. |
 | **Timestep h** | $h$ (`#h`) | `0.020` (`0.001`–`0.1`, step `0.001`) | Integration step size. Smaller `h` = higher accuracy; too large `h` with Verlet causes energy blow-up. |
 | **Integrator** | `#integrator` | `Störmer–Verlet` \| `Variational (Newton)` | Chooses explicit Verlet (fast) or implicit-midpoint variational (handles stiff/large-`h` dynamics cleanly). |
 
-### Analyze Mode Controls (`#panel-analysis`)
+### Analyze Tab Controls (`⚙ Settings → Analyze`)
 
-| UI Label | Symbol / Code | Default & Range | What It Does |
+| Section & UI Label | Symbol / Code | Default & Range | What It Does |
 | :--- | :--- | :--- | :--- |
-| **Random starts** + **Sweep** | $M_{\text{starts}}$ (`#sweep-starts`) | `200` (`1`–`5000`) | Relaxes structured seeds plus random initial angles to catalog every symmetry-unique stable state (and any saddles hit). |
-| **Clear catalog** | `#catalog-clear` | — | Empties the discovered stable-state catalog and transition graph. |
-| **Random directions per state** + **Basins** | $R_{\text{dirs}}$ (`#basin-dirs`) | `8` (`0`–`200`) | Bisects escape radii along every single-magnet, normal-mode, and random ray to build the **Transitions** graph and estimate basin volume. |
-| **Relax to equilibrium** | `#relax` | — | Slides the current arrangement straight downhill (`relax()`) to its nearest stationary point. |
-| **Compute modes** | `#analyze` | — | Computes the Hessian, **Coupling matrix**, **Eigen-spectrum**, and normal-mode eigenvectors for the current configuration. |
-| **Show coupling lines** | `#show-coupling` | Checked (`true`) | Overlays red/blue coupling lines between magnets on the canvas during mode inspection. |
-| **Mode** slider / `←` `→` keys | `#mode-pick` | `0` to $N-1$ | Selects which normal mode to inspect (`ω` readout and canvas wedges). |
-| **Animate mode** | `#anim-mode` | Off | Toggles a smooth visual oscillation preview of the selected normal mode on the canvas. |
+| **Stable states → Random starts** + **Sweep** | $M_{\text{starts}}$ (`#sweep-starts`) | `200` (`1`–`5000`) | Relaxes structured seeds plus random initial angles to catalog every symmetry-unique stable state (and any saddles hit). |
+| **Stable states → Clear catalog** | `#catalog-clear` | — | Empties the discovered stable-state catalog and transition graph. |
+| **Normal Modes → Relax to equilibrium** | `#relax` | — | Slides the current arrangement straight downhill (`relax()`) to its nearest stationary point. |
+| **Normal Modes → Compute modes** | `#analyze` | — | Computes the [Hessian](../../../../glossary/index.html), **Coupling matrix**, **Eigen-spectrum**, and normal-mode eigenvectors for the current configuration. |
+| **Normal Modes → Show coupling lines** | `#show-coupling` | Checked (`true`) | Overlays red/blue coupling lines between magnets on the canvas during mode inspection. |
+| **Normal Modes → Mode** slider / `←` `→` keys | `#mode-pick` | `0` to $N-1$ | Selects which normal mode to inspect (`ω` readout and canvas wedges). |
+| **Normal Modes → Animate mode** | `#anim-mode` | Off | Toggles a smooth visual oscillation preview of the selected normal mode on the canvas. |
+| **Transitions & Basins → Random directions** + **Basins** | $R_{\text{dirs}}$ (`#basin-dirs`) | `8` (`0`–`200`) | Bisects escape radii along every single-magnet, normal-mode, and random ray to build the **Transitions** graph and estimate basin volume. |
 
 ---
 

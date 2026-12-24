@@ -1,6 +1,6 @@
 # Magnet Lattice: Hands-On UI Experiments
 
-> **Purpose:** Six guided, **Predict → Observe → Explain → Go Further** mini-labs you can run right now in your browser—ordered from a 2-magnet warmup to multistable energy landscapes and numerical stability cliffs.
+> **Purpose:** Six guided, **Predict → Observe → Explain → Go Further** mini-labs you can run right now in your browser—ordered from a 2-magnet warmup to multistable energy landscapes and numerical stability cliffs. Need a refresher on the visuals or math? See [01-background.md](01-background.md) and the [Mathematical Glossary](../../../../glossary/index.html).
 
 ---
 
@@ -17,9 +17,10 @@ python3 -m http.server 8000
 
 ### Essential Controls at a Glance
 
-- **Top tabs:** **Draw** (place/delete/aim magnets), **Simulate** (real-time physics), **Analyze** (equilibria, normal modes, sweeps, and transition graphs).
-- **Canvas controls:** In **Draw** mode, click an empty grid dot to place a magnet, click an existing magnet to delete it, or drag a magnet to rotate its red North arrow (hold `Shift` to snap to $15^\circ$). Right-drag to pan, scroll to zoom, press `0` (or click **⌖ Reset view**) to recenter.
-- **Persistence note:** The app automatically saves your lattice in browser `localStorage`. To start completely fresh at any time, click **Draw** → **Clear all** (or **⚙ Settings** → **Forget saved state & reload**).
+- **Floating HUD bar:** Switch modes with **Draw** (place/delete/aim magnets), **Simulate** (real-time physics), and **Analyze** (equilibria, normal modes, sweeps, and transition graphs); control playback with **▶ Play** (`Space`), **⏭ Step**, and **↺ Reset**; open or close the centralized control drawer with **⚙ Settings** (`S` or `,`, dockable to the right with `◧`).
+- **Settings popup tabs:** Inside **⚙ Settings**, controls are organized into **Draw**, **Simulate**, **Analyze**, **Visuals** (**⌖ Reset view** and **Color Theme**), and **About**, with footer actions for **⚙ Grid & Dipole…**, **↺ Defaults**, **🔗 Share**, and **{ } JSON**.
+- **Canvas controls:** In **Draw** mode, click an empty grid dot to place a magnet, click an existing magnet to delete it, or drag a magnet to rotate its red North arrow (hold `Shift` to snap to $15^\circ$). Right-drag to pan, scroll to zoom, press `0` (or open **⚙ Settings → Visuals → ⌖ Reset view**) to recenter.
+- **Persistence note:** The app automatically saves your lattice in browser `localStorage`. To start completely fresh at any time, open **⚙ Settings → Draw → Clear all** (or **⚙ Settings → ⚙ Grid & Dipole… → Forget saved state & reload**).
 - **Reproducibility note:** **Simulate** mode is 100% deterministic for a given starting layout and slider settings. In **Analyze** mode, **Sweep** and **Basins** use browser `Math.random()`, so exact hit percentages vary by $\pm 3\%$ from run to run.
 
 ---
@@ -33,8 +34,8 @@ python3 -m http.server 8000
 
 **Starting Setup:**
 
-1. Click **⚙ Settings** → **Forget saved state & reload** (or in **Draw** mode, place two magnets at `[-1, 0]` and `[1, 0]` tilted away from each other).
-1. Switch to the **Simulate** tab and verify: **Coupling k** = `1.0`, **Inertia I** = `1.0`, **Damping γ** = `0.00`, **Timestep h** = `0.020`, **Integrator** = `Störmer–Verlet`.
+1. Open **⚙ Settings → ⚙ Grid & Dipole… → Forget saved state & reload** (or in **Draw** mode, place two magnets at `[-1, 0]` and `[1, 0]` tilted away from each other).
+1. Switch to **Simulate** mode, open **⚙ Settings → Simulate → Dynamics Parameters**, and verify: **Coupling k** = `1.0`, **Inertia I** = `1.0`, **Damping γ** = `0.00`, **Timestep h** = `0.020`, **Integrator** = `Störmer–Verlet`.
 
 **Before You Run (Predict):**
 
@@ -43,7 +44,7 @@ python3 -m http.server 8000
 
 **Steps:**
 
-1. Press **▶ Play** (or hit `Space`) and watch the two magnets and the **Diagnostics** panel for ~10 seconds.
+1. Press HUD **▶ Play** (or hit `Space`) and watch the two magnets alongside **⚙ Settings → Simulate → Diagnostics** for ~10 seconds.
 1. Watch `T`, `U`, `E`, `L`, and `ΔE/E₀` simultaneously.
 1. While it is running, drag **Damping γ** up to `0.25` and watch for another ~8 seconds.
 
@@ -71,7 +72,7 @@ Störmer–Verlet is a *symplectic* integrator, so at `γ = 0` it conserves tota
 
 **Starting Setup:**
 
-1. Switch to **Draw** mode and click **Clear all**.
+1. Switch to **Draw** mode and open **⚙ Settings → Draw → Clear all**.
 1. Click 4 grid cells in a horizontal row: `[-2, 0]`, `[-1, 0]`, `[0, 0]`, `[1, 0]`.
 
 **Before You Run (Predict):**
@@ -81,9 +82,9 @@ Störmer–Verlet is a *symplectic* integrator, so at `γ = 0` it conserves tota
 
 **Steps:**
 
-1. Switch to **Analyze**, set **Random starts** to `100`, and click **Sweep**. Note the catalog count and pattern (all arrows pointing head-to-tail).
+1. Switch to **Analyze**, open **⚙ Settings → Analyze → Stable states**, set **Random starts** to `100`, and click **Sweep**. Note the catalog count and pattern (all arrows pointing head-to-tail).
 1. Switch back to **Draw**, click **Clear all**, and click 4 cells in a $2\times 2$ square (`[-1,-1]`, `[0,-1]`, `[-1,0]`, `[0,0]`)—do **not** rotate any of them (leave all at $\theta = 0$).
-1. Switch to **Analyze**, click **Relax to equilibrium**, and then click **Compute modes**.
+1. Switch to **Analyze**, open **Normal Modes**, click **Relax to equilibrium**, and then click **Compute modes**.
 1. Look at the **Eigen-spectrum** bar chart! Click the leftmost (red) bar (`Mode 0`) and click **Animate mode**.
 1. Stop the animation, drag any single magnet slightly (even $5^\circ$), and click **Relax to equilibrium** and **Compute modes** again.
 
@@ -148,8 +149,8 @@ Any small wobble of the 4-magnet lattice is a superposition of these 4 orthogona
 
 **Starting Setup:**
 
-1. Switch to **Draw** mode, click **Clear all**, and click all 9 cells of a $3\times 3$ square (`x ∈ {-1,0,1}`, `y ∈ {-1,0,1}`).
-1. Switch to **Analyze**, set **Random starts** to `250`, and **Random directions per state** to `12`.
+1. Switch to **Draw** mode, open **⚙ Settings → Draw → Clear all**, and click all 9 cells of a $3\times 3$ square (`x ∈ {-1,0,1}`, `y ∈ {-1,0,1}`).
+1. Switch to **Analyze** and open **⚙ Settings → Analyze**: set **Stable states → Random starts** to `250`, and **Transitions & Basins → Random directions** to `12`.
 
 **Before You Run (Predict):**
 
@@ -188,7 +189,7 @@ The center magnet breaks the clean flux closure of a $2\times 2$ plaquette, crea
 **Starting Setup:**
 
 1. Keep your $3\times 3$ square from Experiment 4, switch to **Draw** mode, and click the **center magnet** at `[0, 0]` to delete it (leaving 8 magnets in a hollow square ring).
-1. Switch to **Analyze**, set **Random starts** to `250`, and **Random directions per state** to `12`.
+1. Switch to **Analyze** and open **⚙ Settings → Analyze**: set **Stable states → Random starts** to `250`, and **Transitions & Basins → Random directions** to `12`.
 
 **Before You Run (Predict):**
 
@@ -224,8 +225,8 @@ Without the central magnet enforcing global alignment, partial domain walls alon
 
 **Starting Setup:**
 
-1. Switch to **Draw** mode, click **Clear all**, and place a $2\times 2$ square (`[-1,-1]`, `[0,-1]`, `[-1,0]`, `[0,0]`). Drag two of the magnets to tilted, non-aligned angles so the system starts with plenty of potential energy.
-1. Switch to **Simulate** mode.
+1. Switch to **Draw** mode, click **⚙ Settings → Draw → Clear all**, and place a $2\times 2$ square (`[-1,-1]`, `[0,-1]`, `[-1,0]`, `[0,0]`). Drag two of the magnets to tilted, non-aligned angles so the system starts with plenty of potential energy.
+1. Switch to **Simulate** mode and open **⚙ Settings → Simulate → Dynamics Parameters**.
 
 **Before You Run (Predict):**
 
@@ -235,8 +236,8 @@ Without the central magnet enforcing global alignment, partial domain walls alon
 **Steps:**
 
 1. Set **Coupling k** = `10.0`, **Inertia I** = `0.1`, **Damping γ** = `0.00`, **Timestep h** = `0.080`, **Integrator** = `Störmer–Verlet`.
-1. Press **▶ Play** and watch the canvas and `E` / `ΔE/E₀` for ~3 seconds, then press **⏸ Pause**.
-1. Click **Reset** to restore the exact same starting angles.
+1. Press HUD **▶ Play** and watch the canvas and `E` / `ΔE/E₀` (in **Diagnostics**) for ~3 seconds, then press **⏸ Pause**.
+1. Click HUD **↺ Reset** to restore the exact same starting angles.
 1. Change **Integrator** to `Variational (Newton)` and press **▶ Play** again for ~8 seconds.
 
 **What to Observe:**
@@ -257,14 +258,14 @@ Explicit Störmer–Verlet is only linearly stable for $h\omega_{\max} < 2$. Inc
 ## 3. Open-Ended Exploration Challenges
 
 1. **Design a Magnetic Memory Bit:** Can you draw a layout of 6–10 magnets in **Draw** mode that has two *deep*, *high-barrier* states (verified in **Transitions**), so that dragging one "write-head" magnet in **Simulate** mode flips the entire lattice cleanly from state A to state B and locks it there?
-1. **Off-Grid Rings & Triangles:** Open **⚙ Settings**, uncheck **Snap placement to grid**, and hand-place a 3-magnet equilateral triangle or 5-magnet pentagon. Run **Sweep**—do odd rings still form clean flux loops?
+1. **Off-Grid Rings & Triangles:** Open **⚙ Settings → ⚙ Grid & Dipole…**, uncheck **Snap placement to grid**, and hand-place a 3-magnet equilateral triangle or 5-magnet pentagon. Run **Sweep**—do odd rings still form clean flux loops?
 1. **The $4\times 4$ Microvortex Texture:** Build a $4\times 4$ square (`16` magnets) and run **Sweep** (`200` starts). Inspect the ground state (`U ≈ -34.67`)—how does it partition into four smaller $2\times 2$ vortices?
 
 ---
 
 ## 4. Troubleshooting & UI Tips
 
-- **Canvas looks empty or magnets are off-screen:** Click **⌖ Reset view** (or press `0`).
-- **Simulation exploded (`NaN` or huge `E`):** Press **⏸ Pause**, click **Reset**, and either lower **Timestep h** (`0.020` or smaller) or switch **Integrator** to `Variational (Newton)`.
+- **Canvas looks empty or magnets are off-screen:** Open **⚙ Settings → Visuals → Camera & View → ⌖ Reset view** (or press `0`).
+- **Simulation exploded (`NaN` or huge `E`):** Press HUD **⏸ Pause**, click **↺ Reset**, and in **⚙ Settings → Simulate → Dynamics Parameters** either lower **Timestep h** (`0.020` or smaller) or switch **Integrator** to `Variational (Newton)`.
 - **Sweep or Basins feels slow:** Keep $N \le 16$ in the browser and **Random starts** at `100–250` with **Random directions** at `8–12`. For larger lattices ($N \ge 20$), use the headless CLI (`node tools/cli.mjs landscape`).
-- **Stale layout saved from a previous session:** Click **Draw** → **Clear all** or **⚙ Settings** → **Forget saved state & reload**.
+- **Stale layout saved from a previous session:** Open **⚙ Settings → Draw → Clear all** or **⚙ Settings → ⚙ Grid & Dipole… → Forget saved state & reload**.
