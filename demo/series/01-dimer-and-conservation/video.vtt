@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:02.787 --> 00:00:11.907
+00:00:02.742 --> 00:00:11.862
 Welcome to Magnet Lattice, a physics lab of freely rotating magnetic disks pinned to a 2D grid. Let's start with just two magnets.
 
 2
-00:00:13.007 --> 00:00:20.367
+00:00:12.908 --> 00:00:20.268
 Switching to Simulate mode with zero damping, pressing Play sets both dipoles swinging in an endless coupled dance.
 
 3
-00:00:21.475 --> 00:00:35.395
+00:00:21.327 --> 00:00:35.247
 Watch the Diagnostics panel: kinetic energy T and potential energy U trade back and forth, total energy E stays rock-steady, yet angular momentum L oscillates because the fixed pegs push back.
 
 4
-00:00:36.541 --> 00:00:46.941
+00:00:36.352 --> 00:00:46.752
 Now turn Damping gamma up to zero point two five. Friction drains kinetic energy monotonically until both magnets lock head-to-tail at negative potential energy.
 
 5
-00:00:48.085 --> 00:00:53.605
+00:00:47.872 --> 00:00:53.392
 Try Experiment 1 in the hands-on guide to test how Inertia I changes the swing period.
 
