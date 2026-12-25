@@ -4,13 +4,16 @@ import {
   demoClick,
   demoSelect,
   demoSetInput,
+  ensureControlVisible,
   installDemoCursor,
   installDeterministicEnv,
   loadLattice,
   makeRectMagnets,
+  openSettings,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeHandle,
 } from "../fixtures/demoHarness";
@@ -68,6 +71,7 @@ test.describe("Episode 5: Breaking the Integrator — Verlet vs. Variational", (
     });
 
     await page.goto(url);
+    await waitForAppReady(page);
     await installDemoCursor(page, paced);
     await loadLattice(
       page,
@@ -81,6 +85,7 @@ test.describe("Episode 5: Breaking the Integrator — Verlet vs. Variational", (
     );
     await narrator.speakDuring(page, NARRATION.setup, async () => {
       await demoClick(page, page.locator('button[data-mode="sim"]'), paced);
+      await openSettings(page, paced, { dock: true });
       await demoSetInput(page, page.locator("#k"), 10, paced);
       await demoSetInput(page, page.locator("#I"), 0.1, paced);
       await demoSetInput(page, page.locator("#gamma"), 0, paced);
@@ -102,6 +107,7 @@ test.describe("Episode 5: Breaking the Integrator — Verlet vs. Variational", (
       await demoClick(page, page.locator("#play"), paced);
       await page.waitForTimeout(paced ? 2200 : 800);
       await demoClick(page, page.locator("#play"), paced);
+      await ensureControlVisible(page, page.locator("#E-val"), paced, { dock: true });
     });
     const verletE = Number(await page.locator("#E-val").textContent());
     expect(Math.abs(verletE)).toBeGreaterThan(50);
@@ -117,9 +123,11 @@ test.describe("Episode 5: Breaking the Integrator — Verlet vs. Variational", (
     );
     await narrator.speakDuring(page, NARRATION.rescue, async () => {
       await demoClick(page, page.locator("#reset"), paced);
+      await ensureControlVisible(page, page.locator("#integrator"), paced, { dock: true });
       await demoSelect(page, page.locator("#integrator"), "variational", paced);
       await demoClick(page, page.locator("#play"), paced);
       await page.waitForTimeout(paced ? 2600 : 800);
+      await ensureControlVisible(page, page.locator("#E-val"), paced, { dock: true });
     });
     const varE = Number(await page.locator("#E-val").textContent());
     expect(Math.abs(varE)).toBeLessThan(50);

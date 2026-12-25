@@ -3,13 +3,16 @@ import {
   buildLatticeDoc,
   demoClick,
   demoSetInput,
+  ensureControlVisible,
   installDemoCursor,
   installDeterministicEnv,
   loadLattice,
   makeRectMagnets,
+  openSettings,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   waitForSweepDone,
   type EpisodeHandle,
@@ -67,6 +70,7 @@ test.describe("Episode 2: Chains, Vortices & the Symmetry-Trapped Saddle", () =>
     });
 
     await page.goto(url);
+    await waitForAppReady(page);
     await installDemoCursor(page, paced);
 
     demo.startSection(
@@ -76,6 +80,7 @@ test.describe("Episode 2: Chains, Vortices & the Symmetry-Trapped Saddle", () =>
     await loadLattice(page, buildLatticeDoc(makeRectMagnets(4, 1)), 1.4);
     await narrator.speakDuring(page, NARRATION.chain, async () => {
       await demoClick(page, page.locator('button[data-mode="analysis"]'), paced);
+      await openSettings(page, paced, { dock: true });
       await demoSetInput(page, page.locator("#sweep-starts"), 100, paced);
       await demoClick(page, page.locator("#sweep"), paced);
       await waitForSweepDone(page);
@@ -94,9 +99,11 @@ test.describe("Episode 2: Chains, Vortices & the Symmetry-Trapped Saddle", () =>
     );
     await loadLattice(page, buildLatticeDoc(makeRectMagnets(2, 2)), 1.65);
     await narrator.speakDuring(page, NARRATION.saddle, async () => {
+      await ensureControlVisible(page, page.locator("#relax"), paced, { dock: true });
       await demoClick(page, page.locator("#relax"), paced);
       await demoClick(page, page.locator("#analyze"), paced);
       await expect(page.locator("#heatmap-wrap")).toHaveClass(/show/);
+      await page.locator("#spectrum").scrollIntoViewIfNeeded();
       await waitForRender(page);
     });
     await demo.capture(
@@ -106,6 +113,7 @@ test.describe("Episode 2: Chains, Vortices & the Symmetry-Trapped Saddle", () =>
     );
 
     await narrator.speakDuring(page, NARRATION.redBar, async () => {
+      await ensureControlVisible(page, page.locator("#anim-mode"), paced, { dock: true });
       await demoClick(page, page.locator("#anim-mode"), paced);
       await page.waitForTimeout(paced ? 2200 : 350);
     });
@@ -121,12 +129,16 @@ test.describe("Episode 2: Chains, Vortices & the Symmetry-Trapped Saddle", () =>
     );
     await narrator.speakDuring(page, NARRATION.vortex, async () => {
       await demoClick(page, page.locator("#anim-mode"), paced);
+      await ensureControlVisible(page, page.locator("#sweep"), paced, { dock: true });
       await demoClick(page, page.locator("#sweep"), paced);
       await waitForSweepDone(page);
       await demoClick(page, page.locator("#catalog > *").first(), paced);
+      await ensureControlVisible(page, page.locator("#analyze"), paced, { dock: true });
       await demoClick(page, page.locator("#analyze"), paced);
       await expect(page.locator("#heatmap-wrap")).toHaveClass(/show/);
+      await ensureControlVisible(page, page.locator("#anim-mode"), paced, { dock: true });
       await demoClick(page, page.locator("#anim-mode"), paced);
+      await page.locator("#spectrum").scrollIntoViewIfNeeded();
       await page.waitForTimeout(paced ? 1400 : 250);
     });
     await demo.capture(

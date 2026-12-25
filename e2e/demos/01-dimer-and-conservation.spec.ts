@@ -2,11 +2,14 @@ import { expect, test } from "@playwright/test";
 import {
   demoClick,
   demoSetInput,
+  ensureControlVisible,
   installDemoCursor,
   installDeterministicEnv,
+  openSettings,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeHandle,
 } from "../fixtures/demoHarness";
@@ -61,6 +64,8 @@ test.describe("Episode 1: Two Magnets, One Conservation Law", () => {
     });
 
     await page.goto(url);
+    await waitForAppReady(page);
+    await expect(page.locator("#telemetry")).toContainText("2 magnets");
     await expect(page.locator("#count")).toHaveText("2");
     await installDemoCursor(page, paced);
     await waitForRender(page);
@@ -91,7 +96,11 @@ test.describe("Episode 1: Two Magnets, One Conservation Law", () => {
       "Undamped symplectic oscillation (k = 1.0, I = 1.0, γ = 0.00, h = 0.020).",
     );
 
-    await narrator.say(page, NARRATION.diagnostics);
+    await narrator.speakDuring(page, NARRATION.diagnostics, async () => {
+      await openSettings(page, paced, { dock: true });
+      await ensureControlVisible(page, page.locator("#E-val"), paced, { dock: true });
+      await page.waitForTimeout(paced ? 1200 : 250);
+    });
     await demo.capture(
       page,
       "03-diagnostics-readout",

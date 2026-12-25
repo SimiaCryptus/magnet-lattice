@@ -17,6 +17,7 @@ export { demoClick, demoSelect, demoType, installDemoCursor };
 
 const PROJECT_NAME = "Magnet Lattice";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const MATH_ROOT = path.resolve(REPO_ROOT, "..", "..");
 export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
 export const SERIES_DIR = path.join(DEMO_ROOT, "series");
 
@@ -51,10 +52,13 @@ async function startStaticAppServer(): Promise<StaticServer> {
   const server: Server = createServer((req, res) => {
     const rawUrl = req.url ?? "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0] ?? "/");
-    const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-    let filePath = path.resolve(REPO_ROOT, rel);
+    const rel =
+      pathname === "/"
+        ? "experiments/magnet-lattice/index.html"
+        : pathname.replace(/^\/+/, "");
+    let filePath = path.resolve(MATH_ROOT, rel);
 
-    if (!filePath.startsWith(REPO_ROOT)) {
+    if (!filePath.startsWith(MATH_ROOT)) {
       res.writeHead(403);
       res.end("Forbidden");
       return;
@@ -86,7 +90,7 @@ async function startStaticAppServer(): Promise<StaticServer> {
   });
 
   const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
+  const url = `http://127.0.0.1:${addr.port}/experiments/magnet-lattice/index.html`;
 
   return {
     url,
@@ -106,7 +110,7 @@ export async function installDeterministicEnv(
 ): Promise<void> {
   await page.addInitScript((s: number) => {
     try {
-      localStorage.removeItem("magnet-lattice/v1");
+      localStorage.clear();
     } catch {
       /* ignore */
     }
@@ -130,6 +134,179 @@ export async function waitForRender(page: Page): Promise<void> {
   );
 }
 
+/** Wait until the revamped experiment UI shell and magnet-lattice engine are ready. */
+export async function waitForAppReady(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const w = window as unknown as {
+      __ml?: { lattice?: { count: number } };
+      ExperimentUI?: unknown;
+    };
+    const canvas = document.getElementById("scene") as HTMLCanvasElement | null;
+    return (
+      Boolean(w.__ml?.lattice) &&
+      Boolean(w.ExperimentUI) &&
+      Boolean(canvas && canvas.width > 0 && canvas.height > 0)
+    );
+  });
+  await waitForRender(page);
+}
+
+/** Read the floating HUD telemetry readout text. */
+export async function readTelemetry(page: Page): Promise<string> {
+  return ((await page.locator("#telemetry").textContent()) ?? "").trim();
+}
+
+/** Return true if the centralized Settings popup is currently open. */
+export async function isSettingsOpen(page: Page): Promise<boolean> {
+  return !(await page.locator("#settings-popup").isHidden());
+}
+
+/** Open the centralized Settings popup, optionally docking it to the right split-pane. */
+export async function openSettings(
+  page: Page,
+  paced: boolean,
+  opts: { dock?: boolean } = {},
+): Promise<void> {
+  if (!(await isSettingsOpen(page))) {
+    await demoClick(page, page.locator("#btn-settings"), paced);
+    await page.locator("#settings-popup").waitFor({ state: "visible" });
+  }
+  if (opts.dock !== undefined) {
+    await dockSettings(page, opts.dock, paced);
+  }
+  await waitForRender(page);
+}
+
+/** Close the centralized Settings popup for clean full-viewport canvas shots. */
+export async function closeSettings(
+  page: Page,
+  paced: boolean,
+): Promise<void> {
+  if (await isSettingsOpen(page)) {
+    await demoClick(page, page.locator("#btn-close-settings"), paced);
+    await page.locator("#settings-popup").waitFor({ state: "hidden" });
+    await waitForRender(page);
+  }
+}
+
+/** Toggle docked right split-pane vs floating Settings popup. */
+export async function dockSettings(
+  page: Page,
+  docked: boolean,
+  paced: boolean,
+): Promise<void> {
+  const currentDock = await page.locator("#app").getAttribute("data-dock");
+  const isDocked = currentDock === "right" || currentDock === "left";
+  if (isDocked !== docked) {
+    if (!(await isSettingsOpen(page))) {
+      await demoClick(page, page.locator("#btn-settings"), paced);
+      await page.locator("#settings-popup").waitFor({ state: "visible" });
+    }
+    await demoClick(page, page.locator("#btn-dock"), paced);
+    await waitForRender(page);
+  }
+}
+
+export type SettingsTabId =
+  | "tab-draw"
+  | "tab-sim"
+  | "tab-analysis"
+  | "tab-vis"
+  | "tab-about";
+
+/** Switch to a tab inside the Settings popup (opening Settings first if needed). */
+export async function selectSettingsTab(
+  page: Page,
+  tabId: SettingsTabId,
+  paced: boolean,
+  opts: { dock?: boolean } = {},
+): Promise<void> {
+  await openSettings(page, paced, opts);
+  const tab = page.locator(`#${tabId}`);
+  if ((await tab.getAttribute("aria-selected")) !== "true") {
+    await demoClick(page, tab, paced);
+    await waitForRender(page);
+  }
+}
+
+/** Ensure a collapsible `<details class="exp-section">` is expanded. */
+export async function expandSection(
+  page: Page,
+  sectionId: string,
+  paced: boolean,
+): Promise<void> {
+  const details = page.locator(`details.exp-section[data-section-id="${sectionId}"]`);
+  const isOpen = await details.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (!isOpen) {
+    await demoClick(page, details.locator("> summary.exp-section-summary"), paced);
+    await waitForRender(page);
+  }
+}
+
+/** Ensure a collapsible `<details class="exp-section">` is collapsed. */
+export async function collapseSection(
+  page: Page,
+  sectionId: string,
+  paced: boolean,
+): Promise<void> {
+  const details = page.locator(`details.exp-section[data-section-id="${sectionId}"]`);
+  const isOpen = await details.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (isOpen) {
+    await demoClick(page, details.locator("> summary.exp-section-summary"), paced);
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Ensure a control (which may live inside the Settings popup, an inactive tab,
+ * or a collapsed `<details class="exp-section">`) is revealed and scrolled into view.
+ */
+export async function ensureControlVisible(
+  page: Page,
+  locator: Locator,
+  paced: boolean,
+  opts: { dock?: boolean } = {},
+): Promise<void> {
+  const info = await locator.evaluate((el) => {
+    const popup = el.closest("#settings-popup");
+    if (!popup) {
+      return { inPopup: false, panelId: null as string | null, closedSections: [] as string[] };
+    }
+    const panel = el.closest('[role="tabpanel"]');
+    const closedSections: string[] = [];
+    let cur: Element | null = el.parentElement;
+    while (cur && cur !== popup) {
+      if (cur.tagName === "DETAILS" && !(cur as HTMLDetailsElement).open) {
+        const sid = (cur as HTMLElement).dataset.sectionId;
+        if (sid) closedSections.unshift(sid);
+      }
+      cur = cur.parentElement;
+    }
+    return {
+      inPopup: true,
+      panelId: panel ? panel.id : null,
+      closedSections,
+    };
+  });
+
+  if (info.inPopup) {
+    await openSettings(page, paced, opts);
+    if (info.panelId) {
+      const tab = page.locator(
+        `#settings-popup [role="tab"][aria-controls="${info.panelId}"]`,
+      );
+      if ((await tab.count()) > 0 && (await tab.getAttribute("aria-selected")) !== "true") {
+        await demoClick(page, tab, paced);
+      }
+    }
+    for (const sid of info.closedSections) {
+      await expandSection(page, sid, paced);
+    }
+  }
+
+  await locator.scrollIntoViewIfNeeded();
+}
+
 /** Set a range or number input visibly and dispatch input + change events. */
 export async function demoSetInput(
   page: Page,
@@ -137,6 +314,7 @@ export async function demoSetInput(
   value: number | string,
   paced: boolean,
 ): Promise<void> {
+  await ensureControlVisible(page, locator, paced);
   if (paced) {
     await demoClick(page, locator, true, 220);
   }

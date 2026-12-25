@@ -3,13 +3,17 @@ import {
   buildLatticeDoc,
   demoClick,
   demoSetInput,
+  ensureControlVisible,
+  expandSection,
   installDemoCursor,
   installDeterministicEnv,
   loadLattice,
   makeRectMagnets,
+  openSettings,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForBasinsDone,
   waitForRender,
   waitForSweepDone,
@@ -68,6 +72,7 @@ test.describe("Episode 4: Punching a Hole — The Vacancy Landscape", () => {
     });
 
     await page.goto(url);
+    await waitForAppReady(page);
     await installDemoCursor(page, paced);
     await loadLattice(page, buildLatticeDoc(makeRectMagnets(3, 3, () => 0, [4])), 1.45);
 
@@ -77,6 +82,7 @@ test.describe("Episode 4: Punching a Hole — The Vacancy Landscape", () => {
     );
     await narrator.speakDuring(page, NARRATION.sweep, async () => {
       await demoClick(page, page.locator('button[data-mode="analysis"]'), paced);
+      await openSettings(page, paced, { dock: true });
       await demoSetInput(page, page.locator("#sweep-starts"), 200, paced);
       await demoClick(page, page.locator("#sweep"), paced);
       await waitForSweepDone(page);
@@ -94,7 +100,9 @@ test.describe("Episode 4: Punching a Hole — The Vacancy Landscape", () => {
     );
     await narrator.speakDuring(page, NARRATION.state1, async () => {
       await demoClick(page, page.locator("#catalog > *").nth(0), paced);
+      await ensureControlVisible(page, page.locator("#analyze"), paced, { dock: true });
       await demoClick(page, page.locator("#analyze"), paced);
+      await page.locator("#spectrum").scrollIntoViewIfNeeded();
       await waitForRender(page);
     });
     await demo.capture(
@@ -104,8 +112,11 @@ test.describe("Episode 4: Punching a Hole — The Vacancy Landscape", () => {
     );
 
     await narrator.speakDuring(page, NARRATION.state2, async () => {
+      await ensureControlVisible(page, page.locator("#catalog > *").nth(1), paced, { dock: true });
       await demoClick(page, page.locator("#catalog > *").nth(1), paced);
+      await ensureControlVisible(page, page.locator("#analyze"), paced, { dock: true });
       await demoClick(page, page.locator("#analyze"), paced);
+      await page.locator("#spectrum").scrollIntoViewIfNeeded();
       await waitForRender(page);
     });
     await demo.capture(
@@ -119,9 +130,12 @@ test.describe("Episode 4: Punching a Hole — The Vacancy Landscape", () => {
       "Basins builds a 4-node network linking higher-energy partial domain walls down to the vortex.",
     );
     await narrator.speakDuring(page, NARRATION.basins, async () => {
+      await expandSection(page, "analysis-transitions", paced);
       await demoSetInput(page, page.locator("#basin-dirs"), 8, paced);
       await demoClick(page, page.locator("#basins"), paced);
       await waitForBasinsDone(page);
+      await page.locator("#graph").scrollIntoViewIfNeeded();
+      await waitForRender(page);
     });
     await demo.capture(
       page,

@@ -3,13 +3,17 @@ import {
   buildLatticeDoc,
   demoClick,
   demoSetInput,
+  ensureControlVisible,
+  expandSection,
   installDemoCursor,
   installDeterministicEnv,
   loadLattice,
   makeRectMagnets,
+  openSettings,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForBasinsDone,
   waitForRender,
   waitForSweepDone,
@@ -68,6 +72,7 @@ test.describe("Episode 3: 3×3 Geometric Frustration & Stiffness Inversion", () 
     });
 
     await page.goto(url);
+    await waitForAppReady(page);
     await installDemoCursor(page, paced);
     await loadLattice(page, buildLatticeDoc(makeRectMagnets(3, 3)), 1.45);
 
@@ -77,6 +82,7 @@ test.describe("Episode 3: 3×3 Geometric Frustration & Stiffness Inversion", () 
     );
     await narrator.speakDuring(page, NARRATION.sweep, async () => {
       await demoClick(page, page.locator('button[data-mode="analysis"]'), paced);
+      await openSettings(page, paced, { dock: true });
       await demoSetInput(page, page.locator("#sweep-starts"), 200, paced);
       await demoClick(page, page.locator("#sweep"), paced);
       await waitForSweepDone(page);
@@ -94,9 +100,12 @@ test.describe("Episode 3: 3×3 Geometric Frustration & Stiffness Inversion", () 
     );
     await narrator.speakDuring(page, NARRATION.state1, async () => {
       await demoClick(page, page.locator("#catalog > *").nth(0), paced);
+      await ensureControlVisible(page, page.locator("#analyze"), paced, { dock: true });
       await demoClick(page, page.locator("#analyze"), paced);
       await expect(page.locator("#heatmap-wrap")).toHaveClass(/show/);
+      await ensureControlVisible(page, page.locator("#anim-mode"), paced, { dock: true });
       await demoClick(page, page.locator("#anim-mode"), paced);
+      await page.locator("#spectrum").scrollIntoViewIfNeeded();
       await page.waitForTimeout(paced ? 1400 : 250);
     });
     await demo.capture(
@@ -107,8 +116,11 @@ test.describe("Episode 3: 3×3 Geometric Frustration & Stiffness Inversion", () 
 
     await narrator.speakDuring(page, NARRATION.state2, async () => {
       await demoClick(page, page.locator("#anim-mode"), paced);
+      await ensureControlVisible(page, page.locator("#catalog > *").nth(1), paced, { dock: true });
       await demoClick(page, page.locator("#catalog > *").nth(1), paced);
+      await ensureControlVisible(page, page.locator("#analyze"), paced, { dock: true });
       await demoClick(page, page.locator("#analyze"), paced);
+      await page.locator("#spectrum").scrollIntoViewIfNeeded();
       await waitForRender(page);
     });
     await demo.capture(
@@ -122,9 +134,12 @@ test.describe("Episode 3: 3×3 Geometric Frustration & Stiffness Inversion", () 
       "Basin bisection maps escape pathways and barriers between #1 and #2.",
     );
     await narrator.speakDuring(page, NARRATION.basins, async () => {
+      await expandSection(page, "analysis-transitions", paced);
       await demoSetInput(page, page.locator("#basin-dirs"), 8, paced);
       await demoClick(page, page.locator("#basins"), paced);
       await waitForBasinsDone(page);
+      await page.locator("#graph").scrollIntoViewIfNeeded();
+      await waitForRender(page);
     });
     await demo.capture(
       page,
